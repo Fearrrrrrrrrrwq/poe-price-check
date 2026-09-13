@@ -212,6 +212,15 @@ p { margin: 0 0 16px; }
 .feature:hover { border-color: var(--muted); transform: translateY(-2px); }
 .feature p { color: var(--muted); margin: 0; font-size: 15px; }
 
+/* Karty darmowych narzedzi: link w naglowku rozciagniety na cala karte. */
+.tools { margin-top: 24px; }
+.tool-card { position: relative; }
+.tool-card h3 a { color: var(--title); text-decoration: none; }
+.tool-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.tool-card h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool-card:hover { border-color: var(--accent); }
+.tool-card h3::after { content: " →"; color: var(--accent); }
+
 /* --- prywatnosc ------------------------------------------------------------ */
 .split {
   display: grid; gap: 44px; align-items: center;

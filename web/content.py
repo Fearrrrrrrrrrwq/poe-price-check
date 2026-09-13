@@ -29,10 +29,9 @@ C["en"] = {
     "eyebrow_how": "Setup",
     "eyebrow_features": "Capabilities",
     "eyebrow_faq": "FAQ",
-    "title": "PoE Price Check for Boosteroid and cloud gaming",
-    "description": "Free price checking for Path of Exile when you play through "
-                   "Boosteroid or any cloud gaming service. One hotkey, live trade "
-                   "prices, no clipboard needed.",
+    "title": "PoE Price Check – Free Price Checker for Path of Exile 1 & 2",
+    "description": "Free price checker for Path of Exile 1 and 2. Hover an item, press one hotkey and "
+                   "get live prices from the official trade site. Works on PC and on Boosteroid.",
     "keywords": "path of exile price check, boosteroid, cloud gaming, poe trade, "
                 "poe overlay, price checker",
     "skip": "Skip to content",
@@ -45,9 +44,10 @@ C["en"] = {
     "nav_economy": "Economy",
     "nav_download": "Download",
     "hero_badge": "Free · Open source · No account",
-    "hero_title": "Price check in Path of Exile,\neven when the game runs in the cloud",
-    "hero_lead": "Cloud gaming breaks every price checking tool, because the "
-                 "clipboard only travels one way. This one works anyway.",
+    "hero_title": "Price check any item in Path of Exile 1 & 2\non your PC or in the cloud",
+    "hero_lead": "Hover an item and press one hotkey: every mod is matched to the official trade site "
+                 "and you see real listings in seconds. It also works on Boosteroid, where other price "
+                 "checkers can't read the clipboard.",
     "hero_cta": "Download for Windows",
     "hero_note": "Windows 10/11 · 16 MB · no installer",
     "problem_title": "Why the usual tools fail",
@@ -112,11 +112,11 @@ C["en"] = {
     "faq_3_a": "The file is not code-signed, and the program installs a keyboard hook "
                "to catch the hotkey during a game - antivirus heuristics dislike "
                "both. The source is public if you would rather build it yourself.",
-    "faq_4_q": "Which PoE version?",
-    "faq_4_a": "Path of Exile 1 by default, with new, experimental PoE 2 support - "
-               "pick the version in the setup wizard. PoE 2 uses a different trade "
-               "API, so mod matching and pricing work, but weapon/armour stats, "
-               "socket links and map properties are still Path of Exile 1 only.",
+    "faq_4_q": "Does it work with Path of Exile 2?",
+    "faq_4_a": "Yes, with both games. Pick Path of Exile 1 or Path of Exile 2 in the setup wizard. "
+               "Mods are matched using the game's own stat data - implicits, crafted, fractured, "
+               "rune and desecrated mods included - and searched on the matching official trade "
+               "site.",
     "faq_5_q": "Can I just use Awakened PoE Trade instead?",
     "faq_5_a": "Not on Boosteroid or any other cloud gaming service - Awakened PoE "
                "Trade reads your local clipboard, and cloud gaming only syncs the "
@@ -154,6 +154,21 @@ C["en"] = {
     "discord_body": "Questions, bug reports and news about new versions - the Discord is the fastest way to reach me.",
     "footer_disclaimer": "This product isn't affiliated with or endorsed by Grinding "
                          "Gear Games in any way.",
+    "tools_eyebrow": "Free web tools",
+    "tools_title": "More for your league, no download needed",
+    "tools_lead": "Stash search strings, instill recipes and live prices, right in the browser.",
+    "tool_poe1_t": "PoE Regex Builder",
+    "tool_poe1_b": "Search strings for rare maps (T17 included), levelling vendor items with sockets, "
+                 "Heist Contracts and Expedition Logbooks.",
+    "tool_poe2_t": "PoE2 Regex Builder",
+    "tool_poe2_b": "Highlight Waystones, Precursor Tablets and vendor items with the stats you want, "
+                 "within the 250 character limit.",
+    "tool_instill_t": "PoE2 Instill Calculator",
+    "tool_instill_b": "Every Distilled Emotion recipe: which three emotions, in which order, allocate the "
+                    "notable you need.",
+    "tool_economy_t": "PoE Economy",
+    "tool_economy_b": "Live currency, unique and scarab prices for PoE 1 and 2 with 24h, 7 day and 30 day "
+                    "change and league price history.",
     "footer_lang": "Language",
 }
 
@@ -165,10 +180,10 @@ C["pl"] = {
     "eyebrow_how": "Konfiguracja",
     "eyebrow_features": "Możliwości",
     "eyebrow_faq": "Pytania",
-    "title": "PoE Price Check dla Boosteroida i gry w chmurze",
-    "description": "Darmowa wycena przedmiotów w Path of Exile przy grze przez "
-                   "Boosteroid i inne usługi chmurowe. Jeden skrót, aktualne ceny "
-                   "z rynku, bez schowka.",
+    "title": "PoE Price Check – darmowy price checker do Path of Exile 1 i 2",
+    "description": "Darmowy price checker do Path of Exile 1 i 2. Najedź na przedmiot, wciśnij jeden "
+                   "skrót i zobacz aktualne ceny z oficjalnej strony trade. Działa na PC i na "
+                   "Boosteroidzie.",
     "keywords": "path of exile wycena, poe price check, boosteroid, granie w chmurze, "
                 "poe trade, poe overlay",
     "skip": "Przejdź do treści",
@@ -181,9 +196,10 @@ C["pl"] = {
     "nav_economy": "Ekonomia",
     "nav_download": "Pobierz",
     "hero_badge": "Za darmo · Otwarty kod · Bez konta",
-    "hero_title": "Wyceniaj przedmioty w Path of Exile,\nnawet gdy gra działa w chmurze",
-    "hero_lead": "Granie w chmurze psuje każde narzędzie do wyceny, bo schowek "
-                 "przesyła dane tylko w jedną stronę. To działa mimo wszystko.",
+    "hero_title": "Wyceniaj przedmioty w Path of Exile 1 i 2\nna PC albo w chmurze",
+    "hero_lead": "Najedź na przedmiot i wciśnij jeden skrót: każdy mod zostaje dopasowany do "
+                 "oficjalnej strony trade, a po chwili widzisz prawdziwe oferty. Działa też na "
+                 "Boosteroidzie, gdzie inne price checkery nie mają dostępu do schowka.",
     "hero_cta": "Pobierz na Windows",
     "hero_note": "Windows 10/11 · 16 MB · bez instalatora",
     "problem_title": "Dlaczego zwykłe narzędzia zawodzą",
@@ -249,12 +265,11 @@ C["pl"] = {
                "żeby złapać skrót w trakcie gry - heurystyki antywirusów nie lubią "
                "obu tych rzeczy. Kod źródłowy jest jawny, jeśli wolisz zbudować "
                "go samodzielnie.",
-    "faq_4_q": "Która wersja PoE?",
-    "faq_4_a": "Domyślnie Path of Exile 1, z nowym, eksperymentalnym wsparciem "
-               "PoE 2 - wersję wybiera się w kreatorze. PoE 2 ma inne API rynku, "
-               "więc dopasowanie modów i wycena działają, ale statystyki broni/"
-               "pancerza, linki gniazd i właściwości map są na razie tylko dla "
-               "Path of Exile 1.",
+    "faq_4_q": "Czy działa z Path of Exile 2?",
+    "faq_4_a": "Tak, z obiema grami. Wybierz Path of Exile 1 albo Path of Exile 2 w kreatorze. Mody "
+               "są dopasowywane na podstawie danych samej gry - łącznie z implicitami, craftem, "
+               "fractured, runami i modami desecrated - i wyszukiwane na właściwej oficjalnej "
+               "stronie trade.",
     "faq_5_q": "Czy nie prościej użyć Awakened PoE Trade?",
     "faq_5_a": "Nie na Boosteroidzie ani żadnej innej chmurze - Awakened PoE Trade "
                "czyta lokalny schowek, a przy graniu w chmurze schowek "
@@ -293,6 +308,22 @@ C["pl"] = {
     "discord_body": "Pytania, zgłoszenia błędów i informacje o nowych wersjach - na Discordzie złapiesz mnie najszybciej.",
     "footer_disclaimer": "This product isn't affiliated with or endorsed by Grinding "
                          "Gear Games in any way.",
+    "tools_eyebrow": "Darmowe narzędzia online",
+    "tools_title": "Więcej na ligę, bez instalowania",
+    "tools_lead": "Teksty wyszukiwania do skrytki, przepisy instill i aktualne ceny - prosto w "
+                "przeglądarce.",
+    "tool_poe1_t": "Kreator regexów PoE",
+    "tool_poe1_b": "Teksty wyszukiwania dla rzadkich map (z T17), przedmiotów u vendora przy levelowaniu "
+                 "z gniazdami, kontraktów Heist i Expedition Logbooków.",
+    "tool_poe2_t": "Kreator regexów PoE2",
+    "tool_poe2_b": "Podświetl Waystone, Precursor Tablet i przedmioty u vendora z potrzebnymi "
+                 "statystykami, w limicie 250 znaków.",
+    "tool_instill_t": "Kalkulator Instill PoE2",
+    "tool_instill_b": "Wszystkie przepisy z Distilled Emotions: które trzy emocje i w jakiej kolejności "
+                    "dają potrzebny notable.",
+    "tool_economy_t": "Ekonomia PoE",
+    "tool_economy_b": "Aktualne ceny walut, unikatów i skarabeuszy w PoE 1 i 2 ze zmianą z 24 godzin, 7 i "
+                    "30 dni oraz historią ceny z ligi.",
     "footer_lang": "Język",
 }
 
@@ -304,8 +335,10 @@ C["de"] = {
     "eyebrow_how": "Einrichtung",
     "eyebrow_features": "Funktionen",
     "eyebrow_faq": "Fragen",
-    "title": "PoE Price Check für Boosteroid - Preisabfrage in der Cloud",
-    "description": "Kostenlose Preisabfrage für Path of Exile beim Spielen über Boosteroid und andere Cloud-Dienste. Ein Tastenkürzel, aktuelle Marktpreise.",
+    "title": "PoE Price Check – kostenloser Preis-Checker für Path of Exile 1 & 2",
+    "description": "Kostenloser Preis-Checker für Path of Exile 1 und 2. Item anvisieren, eine Taste "
+                   "drücken und aktuelle Preise der offiziellen Trade-Seite sehen. Am PC und auf "
+                   "Boosteroid.",
     "keywords": "path of exile preisabfrage, poe price check, boosteroid, cloud "
                 "gaming, poe trade, poe overlay",
     "skip": "Zum Inhalt springen",
@@ -318,9 +351,10 @@ C["de"] = {
     "nav_economy": "Wirtschaft",
     "nav_download": "Herunterladen",
     "hero_badge": "Kostenlos · Quelloffen · Ohne Konto",
-    "hero_title": "Preise prüfen in Path of Exile,\nauch wenn das Spiel in der Cloud läuft",
-    "hero_lead": "Cloud-Gaming macht jedes Preis-Tool unbrauchbar, weil die "
-                 "Zwischenablage nur in eine Richtung geht. Dieses funktioniert trotzdem.",
+    "hero_title": "Preise für jedes Item in Path of Exile 1 & 2\nam PC oder in der Cloud",
+    "hero_lead": "Item anvisieren, eine Taste drücken: Jeder Mod wird der offiziellen Trade-Seite "
+                 "zugeordnet und du siehst in Sekunden echte Angebote. Funktioniert auch auf "
+                 "Boosteroid, wo andere Preis-Checker die Zwischenablage nicht lesen können.",
     "hero_cta": "Für Windows herunterladen",
     "hero_note": "Windows 10/11 · 16 MB · ohne Installer",
     "problem_title": "Warum die üblichen Tools scheitern",
@@ -390,13 +424,11 @@ C["de"] = {
                "Tastatur-Hook, um das Kürzel im Spiel abzufangen - beides mögen "
                "Virenscanner-Heuristiken nicht. Der Quellcode ist offen, falls du "
                "lieber selbst baust.",
-    "faq_4_q": "Welche PoE-Version?",
-    "faq_4_a": "Standardmäßig Path of Exile 1, mit neuer, experimenteller "
-               "PoE-2-Unterstützung - die Version wird im Einrichtungsassistenten "
-               "gewählt. PoE 2 nutzt eine andere Handels-API, daher funktionieren "
-               "Mod-Abgleich und Preisermittlung, aber Waffen-/Rüstungswerte, "
-               "Sockel-Verbindungen und Karteneigenschaften gibt es vorerst nur "
-               "für Path of Exile 1.",
+    "faq_4_q": "Funktioniert es mit Path of Exile 2?",
+    "faq_4_a": "Ja, mit beiden Spielen. Wähle Path of Exile 1 oder Path of Exile 2 im "
+               "Einrichtungsassistenten. Mods werden anhand der Wertedaten des Spiels zugeordnet - "
+               "inklusive Implicits, gecrafteter, fractured, Runen- und Desecrated-Mods - und auf "
+               "der passenden offiziellen Trade-Seite gesucht.",
     "faq_5_q": "Kann ich nicht einfach Awakened PoE Trade nutzen?",
     "faq_5_a": "Nicht bei Boosteroid oder einem anderen Cloud-Gaming-Dienst - "
                "Awakened PoE Trade liest die lokale Zwischenablage, und beim "
@@ -437,6 +469,21 @@ C["de"] = {
     "discord_body": "Fragen, Fehlermeldungen und Neuigkeiten zu neuen Versionen - über Discord erreichst du mich am schnellsten.",
     "footer_disclaimer": "This product isn't affiliated with or endorsed by Grinding "
                          "Gear Games in any way.",
+    "tools_eyebrow": "Kostenlose Web-Tools",
+    "tools_title": "Mehr für deine Liga, ohne Download",
+    "tools_lead": "Suchtexte für die Truhe, Instill-Rezepte und aktuelle Preise - direkt im Browser.",
+    "tool_poe1_t": "PoE Regex Builder",
+    "tool_poe1_b": "Suchtexte für seltene Maps (inkl. T17), Händler-Items beim Leveln mit Sockeln, "
+                 "Heist-Kontrakte und Expedition-Logbücher.",
+    "tool_poe2_t": "PoE2 Regex Builder",
+    "tool_poe2_b": "Hebe Waystones, Precursor Tablets und Händler-Items mit den gewünschten Werten "
+                 "hervor, innerhalb von 250 Zeichen.",
+    "tool_instill_t": "PoE2 Instill-Rechner",
+    "tool_instill_b": "Alle Rezepte mit Distilled Emotions: welche drei Emotionen in welcher Reihenfolge "
+                    "das gesuchte Notable geben.",
+    "tool_economy_t": "PoE Wirtschaft",
+    "tool_economy_b": "Aktuelle Preise für Währung, Uniques und Skarabäen in PoE 1 und 2 mit Änderung über "
+                    "24 Stunden, 7 und 30 Tage und Preisverlauf der Liga.",
     "footer_lang": "Sprache",
 }
 
@@ -448,8 +495,10 @@ C["es"] = {
     "eyebrow_how": "Configuración",
     "eyebrow_features": "Funciones",
     "eyebrow_faq": "Preguntas",
-    "title": "PoE Price Check para Boosteroid y juego en la nube",
-    "description": "Consulta de precios gratuita para Path of Exile jugando por Boosteroid u otros servicios en la nube. Un atajo y precios reales del mercado.",
+    "title": "PoE Price Check – comprobador de precios gratis para Path of Exile 1 y 2",
+    "description": "Comprobador de precios gratis para Path of Exile 1 y 2. Pasa el cursor por un "
+                   "objeto, pulsa una tecla y ve precios reales del sitio oficial de trade. En PC y en "
+                   "Boosteroid.",
     "keywords": "path of exile precios, poe price check, boosteroid, juego en la nube, "
                 "poe trade, poe overlay",
     "skip": "Saltar al contenido",
@@ -462,9 +511,10 @@ C["es"] = {
     "nav_economy": "Economía",
     "nav_download": "Descargar",
     "hero_badge": "Gratis · Código abierto · Sin cuenta",
-    "hero_title": "Consulta precios en Path of Exile,\naunque el juego corra en la nube",
-    "hero_lead": "El juego en la nube rompe cualquier herramienta de precios, porque "
-                 "el portapapeles solo viaja en un sentido. Esta funciona igual.",
+    "hero_title": "Consulta el precio de cualquier objeto en Path of Exile 1 y 2\nen tu PC o en la nube",
+    "hero_lead": "Pasa el cursor por un objeto y pulsa una tecla: cada mod se asigna al sitio oficial "
+                 "de trade y ves ofertas reales en segundos. También funciona en Boosteroid, donde "
+                 "otros comprobadores no pueden leer el portapapeles.",
     "hero_cta": "Descargar para Windows",
     "hero_note": "Windows 10/11 · 16 MB · sin instalador",
     "problem_title": "Por qué fallan las herramientas habituales",
@@ -533,13 +583,11 @@ C["es"] = {
                "para capturar el atajo durante el juego - a las heurísticas de "
                "antivirus no les gusta ninguna de las dos cosas. El código es "
                "público si prefieres compilarlo tú.",
-    "faq_4_q": "¿Qué versión de PoE?",
-    "faq_4_a": "Path of Exile 1 por defecto, con soporte nuevo y experimental "
-               "para PoE 2 - la versión se elige en el asistente de "
-               "configuración. PoE 2 usa otra API de mercado, así que el "
-               "emparejamiento de mods y la tasación funcionan, pero las "
-               "estadísticas de arma/armadura, los enlaces de engarces y las "
-               "propiedades de mapa son por ahora solo para Path of Exile 1.",
+    "faq_4_q": "¿Funciona con Path of Exile 2?",
+    "faq_4_a": "Sí, con los dos juegos. Elige Path of Exile 1 o Path of Exile 2 en el asistente de "
+               "configuración. Los mods se asignan con los datos de estadísticas del propio juego - "
+               "implícitos, crafteados, fractured, runas y mods desecrated incluidos - y se buscan "
+               "en el sitio oficial de trade correspondiente.",
     "faq_5_q": "¿No puedo simplemente usar Awakened PoE Trade?",
     "faq_5_a": "No en Boosteroid ni en ningún otro servicio de juego en la nube - "
                "Awakened PoE Trade lee el portapapeles local, y al jugar en la "
@@ -580,6 +628,22 @@ C["es"] = {
     "discord_body": "Preguntas, informes de errores y novedades sobre nuevas versiones: en Discord me localizas más rápido.",
     "footer_disclaimer": "This product isn't affiliated with or endorsed by Grinding "
                          "Gear Games in any way.",
+    "tools_eyebrow": "Herramientas web gratuitas",
+    "tools_title": "Más para tu liga, sin descargar nada",
+    "tools_lead": "Textos de búsqueda para el alijo, recetas de instill y precios en vivo, en el "
+                "navegador.",
+    "tool_poe1_t": "Generador de regex PoE",
+    "tool_poe1_b": "Textos de búsqueda para mapas raros (incluido T17), objetos de vendedor al subir de "
+                 "nivel con engarces, contratos de Heist y Expedition Logbooks.",
+    "tool_poe2_t": "Generador de regex PoE2",
+    "tool_poe2_b": "Resalta Waystones, Precursor Tablets y objetos de vendedor con las estadísticas que "
+                 "quieres, dentro del límite de 250 caracteres.",
+    "tool_instill_t": "Calculadora Instill PoE2",
+    "tool_instill_b": "Todas las recetas de Distilled Emotions: qué tres emociones, y en qué orden, asignan "
+                    "el notable que necesitas.",
+    "tool_economy_t": "Economía PoE",
+    "tool_economy_b": "Precios en vivo de monedas, únicos y escarabajos de PoE 1 y 2 con variación en 24 "
+                    "horas, 7 y 30 días e historial de la liga.",
     "footer_lang": "Idioma",
 }
 
@@ -591,8 +655,10 @@ C["pt"] = {
     "eyebrow_how": "Configuração",
     "eyebrow_features": "Recursos",
     "eyebrow_faq": "Perguntas",
-    "title": "PoE Price Check para Boosteroid - preços de itens na nuvem",
-    "description": "Consulta de preços gratuita para Path of Exile jogando pelo Boosteroid ou outros serviços em nuvem. Um atalho e preços reais do mercado.",
+    "title": "PoE Price Check – verificador de preços grátis para Path of Exile 1 e 2",
+    "description": "Verificador de preços grátis para Path of Exile 1 e 2. Passe o cursor num item, "
+                   "aperte uma tecla e veja preços atuais do site oficial de trade. No PC e no "
+                   "Boosteroid.",
     "keywords": "path of exile preços, poe price check, boosteroid, jogo em nuvem, "
                 "poe trade, poe overlay",
     "skip": "Ir para o conteúdo",
@@ -605,9 +671,10 @@ C["pt"] = {
     "nav_economy": "Economia",
     "nav_download": "Baixar",
     "hero_badge": "Grátis · Código aberto · Sem conta",
-    "hero_title": "Consulte preços no Path of Exile,\nmesmo com o jogo rodando na nuvem",
-    "hero_lead": "Jogar na nuvem quebra qualquer ferramenta de preços, porque a área "
-                 "de transferência só vai numa direção. Esta funciona mesmo assim.",
+    "hero_title": "Veja o preço de qualquer item em Path of Exile 1 e 2\nno PC ou na nuvem",
+    "hero_lead": "Passe o cursor num item e aperte uma tecla: cada mod é associado ao site oficial de "
+                 "trade e você vê ofertas reais em segundos. Também funciona no Boosteroid, onde "
+                 "outros verificadores não conseguem ler a área de transferência.",
     "hero_cta": "Baixar para Windows",
     "hero_note": "Windows 10/11 · 16 MB · sem instalador",
     "problem_title": "Por que as ferramentas comuns falham",
@@ -675,13 +742,11 @@ C["pt"] = {
     "faq_3_a": "O arquivo não é assinado e o programa instala um hook de teclado para "
                "capturar o atalho durante o jogo - as heurísticas de antivírus não "
                "gostam de nenhum dos dois. O código é aberto, se preferir compilar.",
-    "faq_4_q": "Qual versão do PoE?",
-    "faq_4_a": "Path of Exile 1 por padrão, com suporte novo e experimental para "
-               "PoE 2 - a versão é escolhida no assistente de configuração. O "
-               "PoE 2 usa outra API de mercado, então a correspondência de mods e "
-               "a avaliação funcionam, mas estatísticas de arma/armadura, links "
-               "de encaixes e propriedades de mapa são, por enquanto, exclusivas "
-               "do Path of Exile 1.",
+    "faq_4_q": "Funciona com Path of Exile 2?",
+    "faq_4_a": "Sim, com os dois jogos. Escolha Path of Exile 1 ou Path of Exile 2 no assistente de "
+               "configuração. Os mods são associados com os dados de atributos do próprio jogo - "
+               "implícitos, craftados, fractured, runas e mods desecrated incluídos - e buscados no "
+               "site oficial de trade correspondente.",
     "faq_5_q": "Não dá pra simplesmente usar o Awakened PoE Trade?",
     "faq_5_a": "Não no Boosteroid nem em outro serviço de jogo em nuvem - o "
                "Awakened PoE Trade lê a área de transferência local, e ao jogar "
@@ -722,6 +787,22 @@ C["pt"] = {
     "discord_body": "Dúvidas, relatos de erros e novidades sobre novas versões - no Discord você me encontra mais rápido.",
     "footer_disclaimer": "This product isn't affiliated with or endorsed by Grinding "
                          "Gear Games in any way.",
+    "tools_eyebrow": "Ferramentas web grátis",
+    "tools_title": "Mais para a sua liga, sem baixar nada",
+    "tools_lead": "Textos de busca para o baú, receitas de instill e preços ao vivo, direto no "
+                "navegador.",
+    "tool_poe1_t": "Gerador de regex PoE",
+    "tool_poe1_b": "Textos de busca para mapas raros (com T17), itens de vendedor para upar com "
+                 "encaixes, contratos de Heist e Expedition Logbooks.",
+    "tool_poe2_t": "Gerador de regex PoE2",
+    "tool_poe2_b": "Destaque Waystones, Precursor Tablets e itens de vendedor com os atributos que você "
+                 "quer, dentro do limite de 250 caracteres.",
+    "tool_instill_t": "Calculadora de Instill PoE2",
+    "tool_instill_b": "Todas as receitas de Distilled Emotions: quais três emoções, e em que ordem, alocam "
+                    "o notable de que você precisa.",
+    "tool_economy_t": "Economia PoE",
+    "tool_economy_b": "Preços ao vivo de moedas, únicos e escaravelhos do PoE 1 e 2 com variação em 24 "
+                    "horas, 7 e 30 dias e histórico da liga.",
     "footer_lang": "Idioma",
 }
 
@@ -733,8 +814,10 @@ C["ru"] = {
     "eyebrow_how": "Настройка",
     "eyebrow_features": "Возможности",
     "eyebrow_faq": "Вопросы",
-    "title": "PoE Price Check для Boosteroid - оценка предметов в облаке",
-    "description": "Бесплатная оценка предметов Path of Exile при игре через Boosteroid и другие облачные сервисы. Одно сочетание клавиш, актуальные цены рынка.",
+    "title": "PoE Price Check – бесплатная оценка предметов в Path of Exile 1 и 2",
+    "description": "Бесплатная оценка предметов в Path of Exile 1 и 2. Наведите курсор на предмет, "
+                   "нажмите одну клавишу и получите актуальные цены с официального сайта trade. На ПК и "
+                   "в Boosteroid.",
     "keywords": "path of exile оценка, poe price check, boosteroid, облачный гейминг, "
                 "poe trade, poe overlay",
     "skip": "Перейти к содержимому",
@@ -747,9 +830,10 @@ C["ru"] = {
     "nav_economy": "Экономика",
     "nav_download": "Скачать",
     "hero_badge": "Бесплатно · Открытый код · Без аккаунта",
-    "hero_title": "Оценивайте предметы в Path of Exile,\nдаже когда игра идёт в облаке",
-    "hero_lead": "Облачный гейминг ломает любой инструмент оценки, потому что буфер "
-                 "обмена передаёт данные только в одну сторону. Этот работает всё равно.",
+    "hero_title": "Оценка любого предмета в Path of Exile 1 и 2\nна ПК или в облаке",
+    "hero_lead": "Наведите курсор на предмет и нажмите одну клавишу: каждый мод сопоставляется с "
+                 "официальным сайтом trade, и через секунды вы видите реальные лоты. Работает и в "
+                 "Boosteroid, где другие программы не могут прочитать буфер обмена.",
     "hero_cta": "Скачать для Windows",
     "hero_note": "Windows 10/11 · 16 МБ · без установщика",
     "problem_title": "Почему обычные инструменты не работают",
@@ -817,12 +901,11 @@ C["ru"] = {
                "хук, чтобы поймать сочетание во время игры - эвристики антивирусов не "
                "любят ни то, ни другое. Исходный код открыт, если предпочитаете "
                "собрать сами.",
-    "faq_4_q": "Какая версия PoE?",
-    "faq_4_a": "По умолчанию Path of Exile 1, с новой, экспериментальной "
-               "поддержкой PoE 2 - версия выбирается в мастере настройки. PoE 2 "
-               "использует другое API рынка, поэтому сопоставление модов и "
-               "оценка работают, но характеристики оружия/брони, линки гнёзд и "
-               "свойства карт пока доступны только для Path of Exile 1.",
+    "faq_4_q": "Работает ли с Path of Exile 2?",
+    "faq_4_a": "Да, с обеими играми. Выберите Path of Exile 1 или Path of Exile 2 в мастере "
+               "настройки. Моды сопоставляются по данным характеристик самой игры - включая "
+               "имплиситы, крафт, fractured, руны и моды desecrated - и ищутся на соответствующем "
+               "официальном сайте trade.",
     "faq_5_q": "Разве нельзя просто использовать Awakened PoE Trade?",
     "faq_5_a": "Не на Boosteroid и не на других облачных сервисах - Awakened PoE "
                "Trade читает локальный буфер обмена, а при облачном гейминге "
@@ -862,5 +945,20 @@ C["ru"] = {
     "discord_body": "Вопросы, сообщения об ошибках и новости о новых версиях - в Discord ответ придёт быстрее всего.",
     "footer_disclaimer": "This product isn't affiliated with or endorsed by Grinding "
                          "Gear Games in any way.",
+    "tools_eyebrow": "Бесплатные веб-инструменты",
+    "tools_title": "Больше для вашей лиги, без установки",
+    "tools_lead": "Строки поиска для тайника, рецепты instill и актуальные цены - прямо в браузере.",
+    "tool_poe1_t": "Конструктор regex PoE",
+    "tool_poe1_b": "Строки поиска для редких карт (включая T17), товаров торговца при прокачке с "
+                 "гнёздами, контрактов Heist и Expedition Logbook.",
+    "tool_poe2_t": "Конструктор regex PoE2",
+    "tool_poe2_b": "Подсвечивайте Waystone, Precursor Tablet и товары торговца с нужными "
+                 "характеристиками в пределах 250 символов.",
+    "tool_instill_t": "Калькулятор Instill PoE2",
+    "tool_instill_b": "Все рецепты Distilled Emotions: какие три эмоции и в каком порядке дают нужный "
+                    "notable.",
+    "tool_economy_t": "Экономика PoE",
+    "tool_economy_b": "Актуальные цены валюты, уников и скарабеев в PoE 1 и 2 с изменением за 24 часа, 7 и "
+                    "30 дней и историей цены за лигу.",
     "footer_lang": "Язык",
 }

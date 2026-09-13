@@ -124,6 +124,8 @@ def json_ld(lang: str, t: dict) -> str:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "PoE Price Check",
+        # Druga najczestsza fraza w Search Console ("poe price checker").
+        "alternateName": "PoE Price Checker",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Windows 10, Windows 11, macOS",
         "softwareVersion": APP_VERSION,
@@ -214,6 +216,14 @@ def page(lang: str) -> str:
     faq = "".join(
         f'<details><summary>{esc(t[f"faq_{n}_q"])}</summary>'
         f'<p>{esc(t[f"faq_{n}_a"])}</p></details>' for n in (1, 2, 3, 4, 5, 6, 7))
+
+    # Linki wewnetrzne do narzedzi z opisem - strona glowna ma najwiecej
+    # wejsc z Google, a podstrony narzedzi dopiero wchodza do indeksu.
+    tools = "".join(
+        f'<article class="feature tool-card"><h3><a href="{tool_url(lang, path)}">'
+        f'{esc(t[f"tool_{key}_t"])}</a></h3><p>{esc(t[f"tool_{key}_b"])}</p></article>'
+        for key, path in (("poe1", "/tools/poe-map-regex/"), ("poe2", "/tools/poe2-regex/"),
+                          ("instill", "/tools/poe2-instill/"), ("economy", "/economy/")))
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{t['dir']}">
@@ -312,6 +322,15 @@ def page(lang: str) -> str:
       <p class="eyebrow">{esc(t['eyebrow_features'])}</p>
       <h2>{esc(t['features_title'])}</h2>
       <div class="features">{features}</div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <p class="eyebrow">{esc(t['tools_eyebrow'])}</p>
+      <h2>{esc(t['tools_title'])}</h2>
+      <p class="note">{esc(t['tools_lead'])}</p>
+      <div class="features tools">{tools}</div>
     </div>
   </section>
 

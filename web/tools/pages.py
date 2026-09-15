@@ -19,6 +19,7 @@ importowac build.py z powrotem.
 import json
 import pathlib
 
+from analytics import UMAMI_TAG
 from content import DEFAULT, LANGS
 from tools.tool_i18n import texts
 
@@ -93,6 +94,7 @@ def _shell(*, lang, esc, asset, site_url, path, title, description, body, script
   <link rel="stylesheet" href="{asset('style.css')}">
   <link rel="stylesheet" href="{asset('tools.css')}">
   <script src="{asset('hit.js')}" defer></script>
+  {UMAMI_TAG}
   <script src="{asset(script)}" defer></script>
   {json_ld}
 </head>

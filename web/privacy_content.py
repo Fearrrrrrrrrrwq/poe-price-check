@@ -7,7 +7,7 @@ PRIVACY["en"] = {
     "title": "Privacy Policy",
     "description": "How poepricecheck.eu collects, uses and protects data, "
                    "including Google AdSense advertising and cookies.",
-    "updated": "Last updated: 2026-08-30",
+    "updated": "Last updated: 2026-09-15",
     "sections": [
         ("Who this applies to", [
             "This policy covers the website you are on now (poepricecheck.eu). "
@@ -25,6 +25,11 @@ PRIVACY["en"] = {
             "link visits across days or identify you personally.",
             "No cookies are used for this counter, and it is skipped entirely if "
             "your browser sends a Do Not Track signal.",
+            "We also use Umami, a cookieless statistics tool running on our own "
+            "server (not a third-party service), to see which pages are visited. "
+            "It records the page, the referring page, country, device and browser "
+            "type. Your IP address is only used to compute a hash that changes "
+            "daily and is not stored. It is also skipped with Do Not Track.",
         ]),
         ("Advertising (Google AdSense)", [
             "This site shows ads served by Google AdSense to help cover hosting "
@@ -74,7 +79,7 @@ PRIVACY["pl"] = {
     "title": "Polityka prywatności",
     "description": "Jak poepricecheck.eu zbiera, wykorzystuje i chroni dane, w tym "
                    "reklamy Google AdSense i pliki cookie.",
-    "updated": "Ostatnia aktualizacja: 2026-08-30",
+    "updated": "Ostatnia aktualizacja: 2026-09-15",
     "sections": [
         ("Kogo to dotyczy", [
             "Ta polityka dotyczy strony, na której właśnie jesteś "
@@ -95,6 +100,12 @@ PRIVACY["pl"] = {
             "Licznik nie używa plików cookie i jest całkowicie "
             "pomijany, jeśli Twoja przeglądarka wysyła sygnał "
             "Do Not Track.",
+            "Korzystamy też z Umami - narzędzia statystyk bez plików cookie, "
+            "działającego na naszym własnym serwerze (nie u zewnętrznej firmy), "
+            "żeby wiedzieć, które strony są odwiedzane. Zapisuje odwiedzoną stronę, "
+            "stronę, z której przyszła wizyta, kraj, rodzaj urządzenia i przeglądarki. "
+            "Adres IP służy tylko do wyliczenia skrótu zmieniającego się codziennie "
+            "i nie jest przechowywany. Przy Do Not Track również jest pomijane.",
         ]),
         ("Reklamy (Google AdSense)", [
             "Strona wyświetla reklamy Google AdSense, żeby pokryć "
@@ -151,7 +162,7 @@ PRIVACY["de"] = {
     "title": "Datenschutzerklärung",
     "description": "Wie poepricecheck.eu Daten erhebt, nutzt und schützt, "
                    "einschließlich Google AdSense-Werbung und Cookies.",
-    "updated": "Letzte Aktualisierung: 2026-08-30",
+    "updated": "Letzte Aktualisierung: 2026-09-15",
     "sections": [
         ("Geltungsbereich", [
             "Diese Erklärung gilt für die Website, auf der Sie sich gerade "
@@ -173,6 +184,12 @@ PRIVACY["de"] = {
             "Für diesen Zähler werden keine Cookies verwendet, und er wird "
             "komplett übersprungen, wenn Ihr Browser ein Do-Not-Track-Signal "
             "sendet.",
+            "Außerdem nutzen wir Umami, ein Statistik-Tool ohne Cookies, das auf "
+            "unserem eigenen Server läuft (kein Drittanbieter), um zu sehen, welche "
+            "Seiten besucht werden. Erfasst werden die Seite, die verweisende Seite, "
+            "Land, Geräte- und Browsertyp. Ihre IP-Adresse dient nur zur Berechnung "
+            "eines täglich wechselnden Hashes und wird nicht gespeichert. Auch Umami "
+            "wird bei Do Not Track übersprungen.",
         ]),
         ("Werbung (Google AdSense)", [
             "Diese Seite zeigt Werbung von Google AdSense, um die Hosting-Kosten "
@@ -228,7 +245,7 @@ PRIVACY["es"] = {
     "title": "Política de privacidad",
     "description": "Cómo poepricecheck.eu recopila, usa y protege los datos, "
                    "incluida la publicidad de Google AdSense y las cookies.",
-    "updated": "Última actualización: 2026-08-30",
+    "updated": "Última actualización: 2026-09-15",
     "sections": [
         ("A quién aplica", [
             "Esta política cubre el sitio web en el que te encuentras "
@@ -248,6 +265,12 @@ PRIVACY["es"] = {
             "o identificarte.",
             "Este contador no usa cookies y se omite por completo si tu navegador "
             "envía una señal Do Not Track.",
+            "También usamos Umami, una herramienta de estadísticas sin cookies que "
+            "funciona en nuestro propio servidor (no en un servicio de terceros), "
+            "para saber qué páginas se visitan. Registra la página, la página de "
+            "origen, el país y el tipo de dispositivo y navegador. Tu dirección IP "
+            "solo se usa para calcular un hash que cambia cada día y no se guarda. "
+            "También se omite con Do Not Track.",
         ]),
         ("Publicidad (Google AdSense)", [
             "Este sitio muestra anuncios de Google AdSense para ayudar a cubrir "
@@ -301,7 +324,7 @@ PRIVACY["pt"] = {
     "title": "Política de Privacidade",
     "description": "Como o poepricecheck.eu coleta, usa e protege dados, incluindo "
                    "anúncios do Google AdSense e cookies.",
-    "updated": "Última atualização: 2026-08-30",
+    "updated": "Última atualização: 2026-09-15",
     "sections": [
         ("A quem se aplica", [
             "Esta política cobre o site em que você está agora "
@@ -321,6 +344,12 @@ PRIVACY["pt"] = {
             "identificar você.",
             "Esse contador não usa cookies e é totalmente ignorado se o "
             "seu navegador enviar um sinal Do Not Track.",
+            "Também usamos o Umami, uma ferramenta de estatísticas sem cookies que "
+            "roda no nosso próprio servidor (não em um serviço de terceiros), para "
+            "saber quais páginas são visitadas. Ele registra a página, a página de "
+            "origem, o país e o tipo de dispositivo e navegador. Seu endereço IP é "
+            "usado apenas para calcular um hash que muda diariamente e não é "
+            "armazenado. Também é ignorado com Do Not Track.",
         ]),
         ("Publicidade (Google AdSense)", [
             "Este site exibe anúncios do Google AdSense para ajudar a cobrir "
@@ -376,7 +405,7 @@ PRIVACY["pt"] = {
 PRIVACY["ru"] = {
     "title": "Политика конфиденциальности",
     "description": "Как poepricecheck.eu собирает, использует и защищает данные, включая рекламу Google AdSense и файлы cookie.",
-    "updated": "Последнее обновление: 2026-08-30",
+    "updated": "Последнее обновление: 2026-09-15",
     "sections": [
         ("К чему это относится", [
             "Эта политика касается сайта, на котором вы сейчас находитесь (poepricecheck.eu). У десктопного приложения свои, гораздо более строгие правила обработки данных, описанные в самом приложении — оно никогда не отправляет ничего с вашего компьютера, кроме запросов к официальному торговому API Path of Exile.",
@@ -385,6 +414,7 @@ PRIVACY["ru"] = {
         ("Анонимный счётчик посещений", [
             "Чтобы примерно понимать, сколько людей заходит на сайт, счётчик хеширует ваш IP-адрес вместе с секретной солью, которая меняется каждые 24 часа, и сохраняет только этот хеш — никогда сам IP. Это делает невозможным связать посещения за разные дни или идентифицировать вас.",
             "Этот счётчик не использует cookie и полностью пропускается, если ваш браузер отправляет сигнал Do Not Track.",
+            "Также мы используем Umami - инструмент статистики без cookie, работающий на нашем собственном сервере (не у сторонней компании), чтобы понимать, какие страницы посещают. Он записывает страницу, страницу-источник перехода, страну, тип устройства и браузера. IP-адрес используется только для вычисления хеша, который меняется каждый день, и не сохраняется. При сигнале Do Not Track Umami тоже не срабатывает.",
         ]),
         ("Реклама (Google AdSense)", [
             "На сайте показывается реклама Google AdSense, чтобы покрыть расходы на хостинг. Google и его рекламные партнёры могут использовать cookie, идентификаторы устройств или похожие технологии, чтобы показывать рекламу на основе ваших посещений этого и других сайтов.",

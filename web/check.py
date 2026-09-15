@@ -104,6 +104,8 @@ ALLOWED_EXTERNAL = {
     "?client=ca-pub-6223562686562496",
     # Funding Choices (CMP) - baner zgody RODO/EOG dla powyzszej reklamy.
     "https://fundingchoicesmessages.google.com/i/pub-6223562686562496?ers=1",
+    # Statystyki odwiedzin - Umami na naszym serwerze (analytics.py).
+    "https://ilezostalo.pl/s/script.js",
 }
 external = set()
 for path in DIST.rglob("*.html"):
@@ -201,6 +203,11 @@ print("\n=== licznik odwiedzin ===")
 check("strony jezykowe wolaja licznik",
       all('src="/assets/hit.js?v=' in read(f"{code}/index.html") for code in LANGS))
 check("panel NIE liczy sam siebie", "/assets/hit.js" not in admin)
+check("statystyki Umami na stronach jezykowych",
+      all('data-website-id="5e1346ea-' in read(f"{code}/index.html") for code in LANGS))
+check("panel bez statystyk Umami", "ilezostalo.pl/s/script.js" not in admin)
+check("CSP pozwala na skrypt i wysylanie statystyk",
+      headers.count("https://ilezostalo.pl") >= 2)
 
 hit_js = read("assets/hit.js")
 check("licznik szanuje Do Not Track", "doNotTrack" in hit_js)

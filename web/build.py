@@ -22,6 +22,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from content import C, DEFAULT, LANGS, LOCALES
 from privacy_content import PRIVACY
+from analytics import UMAMI_ORIGIN, UMAMI_TAG
 from tools import tool_i18n
 from tools.pages import TOOL_PATHS, economy_page, map_regex_page, regex_page, tool_url
 from tools.instill_page import instill_page
@@ -254,6 +255,7 @@ def page(lang: str) -> str:
   <link rel="icon" href="{asset('icon.png')}" type="image/png">
   <link rel="stylesheet" href="{asset('style.css')}">
   <script src="{asset('hit.js')}" defer></script>
+  {UMAMI_TAG}
   <script async src="https://fundingchoicesmessages.google.com/i/pub-6223562686562496?ers=1"></script>
   <script>(function() {{function signalGooglefcPresent() {{if (!window.frames['googlefcPresent']) {{if (document.body) {{const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);}} else {{setTimeout(signalGooglefcPresent, 0);}}}}}} signalGooglefcPresent();}})();</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6223562686562496"
@@ -444,6 +446,7 @@ def root_redirect() -> str:
   <link rel="stylesheet" href="{asset('style.css')}">
   <script src="{asset('lang.js')}" defer></script>
   <script src="{asset('hit.js')}" defer></script>
+  {UMAMI_TAG}
   <script async src="https://fundingchoicesmessages.google.com/i/pub-6223562686562496?ers=1"></script>
   <script>(function() {{function signalGooglefcPresent() {{if (!window.frames['googlefcPresent']) {{if (document.body) {{const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);}} else {{setTimeout(signalGooglefcPresent, 0);}}}}}} signalGooglefcPresent();}})();</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6223562686562496"
@@ -864,14 +867,17 @@ def headers() -> str:
         "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com "
         "https://googleads.g.doubleclick.net https://tpc.googlesyndication.com "
         "https://fundingchoicesmessages.google.com "
-        "https://*.adtrafficquality.google; "
+        "https://*.adtrafficquality.google "
+        # statystyki odwiedzin (analytics.py)
+        f"{UMAMI_ORIGIN}; "
         "style-src 'self' 'unsafe-inline'; "
         "img-src 'self' data: https://web.poecdn.com https://*.googlesyndication.com https://*.doubleclick.net "
         "https://*.google.com https://*.gstatic.com https://*.adtrafficquality.google; "
         "font-src 'self'; "
         "connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net "
         "https://*.google.com https://*.adtrafficquality.google "
-        "https://fundingchoicesmessages.google.com; "
+        "https://fundingchoicesmessages.google.com "
+        f"{UMAMI_ORIGIN}; "
         "frame-src https://*.googlesyndication.com https://googleads.g.doubleclick.net "
         "https://*.safeframe.googlesyndication.com https://www.google.com "
         "https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; "

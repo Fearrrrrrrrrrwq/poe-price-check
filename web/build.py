@@ -371,6 +371,7 @@ def page(lang: str) -> str:
       <p class="note discord-note">{esc(t['discord_body'])}</p>
     </div>
   </section>
+  {partners_section(lang)}
 </main>
 
 <footer>
@@ -387,6 +388,46 @@ def page(lang: str) -> str:
 </html>
 """
 
+
+
+PARTNERS = {
+    "pl": {
+        "title": "Nasze inne projekty",
+        "lvl": ("LvlHost", "hosting serwerów gier",
+                "Robimy też {link} w Polsce: Minecraft, Rust, CS 1.6, ARK i ponad 20 innych gier, serwer gotowy w minutę, z darmową próbą."),
+        "nif": ("NifCraft", "serwer Minecraft",
+                "A jeśli grasz w Minecrafta, wpadnij na nasz {link} NifCraft z trybami OneBlock, BoxPvP i BedWars."),
+    },
+    "_": {
+        "title": "Our other projects",
+        "lvl": ("LvlHost", "game server hosting",
+                "We also run {link} in Poland: Minecraft, Rust, CS 1.6, ARK and 20+ other games, ready in a minute with a free trial."),
+        "nif": ("NifCraft", "Minecraft server",
+                "And if you play Minecraft, join NifCraft, our {link} with OneBlock, BoxPvP and BedWars modes."),
+    },
+}
+
+
+def partners_section(lang: str) -> str:
+    """Sekcja w treści z linkami dofollow do LvlHost i NifCraft (anchor po polsku na /pl/)."""
+    p = PARTNERS.get(lang, PARTNERS["_"])
+
+    def para(key: str, url: str) -> str:
+        name, anchor, text = p[key]
+        link = f'<a href="{url}" rel="noopener"><strong>{esc(name)}</strong> - {esc(anchor)}</a>'
+        if key == "nif" and lang != "pl":
+            link = f'<a href="{url}" rel="noopener">{esc(anchor)}</a>'
+        elif key == "nif":
+            link = f'<a href="{url}" rel="noopener">{esc(anchor)}</a>'
+        return f'<p class="body-text">{esc(text).replace("{link}", link)}</p>'
+
+    return f"""<section class="partners" id="projects">
+    <div class="wrap narrow">
+      <h2>{esc(p['title'])}</h2>
+      {para('lvl', 'https://lvlhost.pl/')}
+      {para('nif', 'https://nifcraft.pl/')}
+    </div>
+  </section>"""
 
 def privacy_page(lang: str) -> str:
     p = PRIVACY[lang]

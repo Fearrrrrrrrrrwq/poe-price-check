@@ -851,7 +851,10 @@ def version_manifest() -> str:
     return json.dumps(
         {
             "version": APP_VERSION,
-            "download": DOWNLOAD_URL,
+            # Pole "download" zostalo celowo usuniete: wersje do 1.21.0
+            # podmienialy sie z niego same i po restarcie nie wstawaly. Bez
+            # niego pokazuja link do wydania. Nowsze czytaja "auto_update".
+            "auto_update": DOWNLOAD_URL,
             "page": f"{SITE_URL}/pl/",
             "notes": f"{SOURCE_URL}/releases/tag/v{APP_VERSION}",
             # Aplikacja ma wbudowany adres zapasowy, ale pyta stad. Dzieki temu

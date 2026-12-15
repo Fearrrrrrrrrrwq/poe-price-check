@@ -145,6 +145,11 @@ def _apply_update(exe_bytes: bytes) -> bool:
         # supported". "ping -n 2 127.0.0.1" to standardowy zamiennik w
         # batchach wlasnie z tego powodu - nie dotyka konsoli w ogole.
         #
+        # PYINSTALLER_RESET_ENVIRONMENT jest tu obowiazkowe: .bat dziedziczy po
+        # nas zmienne _PYI_*, a nowy .exe lezy pod ta sama sciezka, wiec bez
+        # tego bierze sie za NASZ podproces i szuka Pythona w naszym katalogu
+        # tymczasowym, ktory juz nie istnieje ("Failed to load Python DLL").
+        #
         # Kazdy krok dopisuje sie do osobnego logu (>> "{log}" 2>&1) - bez
         # tego jedyny slad po nieudanej probie to porzucone .new.exe/.bat,
         # bez zadnej wskazowki dlaczego (a "terminal mignal i zniknal" nie
@@ -162,6 +167,7 @@ def _apply_update(exe_bytes: bytes) -> bool:
                 f'echo [%date% %time%] PID zniknal, przenosze plik >> "{log}"',
                 f'move /Y "{staging}" "{target}" >> "{log}" 2>&1',
                 f'echo [%date% %time%] move errorlevel=%errorlevel% >> "{log}"',
+                "set PYINSTALLER_RESET_ENVIRONMENT=1",
                 f'start "" "{target}"',
                 f'echo [%date% %time%] odpalono ponownie >> "{log}"',
                 'del "%~f0"',
@@ -242,7 +248,10 @@ class UpdateCheck:
             }
         print(f"[aktualizacja] dostepna wersja {version} (masz {self.current})")
 
-        download_url = str(data.get("download") or "")
+        # Nie "download": to pole czytaja wersje do 1.21.0, ktorych wlasna
+        # podmiana konczy sie bledem przy restarcie (patrz _apply_update).
+        # Bez niego pokazuja tylko pasek z linkiem do recznego pobrania.
+        download_url = str(data.get("auto_update") or "")
         if self.auto_update_wanted and download_url:
             self._try_auto_update(download_url, version)
 

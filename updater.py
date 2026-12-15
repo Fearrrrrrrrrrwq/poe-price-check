@@ -32,6 +32,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 import zipfile
 from pathlib import Path
 
@@ -43,6 +44,10 @@ import requests
 DEFAULT_MANIFEST = "https://poepricecheck.eu/version.json"
 TIMEOUT = 6
 DOWNLOAD_TIMEOUT = 60
+# Ile razy .bat probuje podmienic plik (co ok. sekunde) i jak dlugo po
+# nieudanej podmianie nie probujemy sami tej samej wersji.
+MOVE_ATTEMPTS = 20
+RETRY_AFTER_SECONDS = 24 * 3600
 
 VERSION_RE = re.compile(r"^\d+(?:\.\d+)*$")
 EXE_NAME = "poe-price-check.exe"
@@ -113,7 +118,26 @@ def _download_and_verify(download_url: str, user_agent: str) -> bytes | None:
     return exe_bytes
 
 
-def _apply_update(exe_bytes: bytes) -> bool:
+def _attempt_file() -> Path:
+    target = Path(sys.executable).resolve()
+    return target.with_name(target.stem + ".update.attempt")
+
+
+def _recently_attempted(version: str) -> bool:
+    """Czy niedawno probowalismy juz podmienic sie na te wersje.
+
+    Skoro nadal dziala stara, podmiana sie nie udala (np. antywirus trzyma
+    plik). Bez tego sprawdzenia program restartowalby sie w kolko.
+    """
+    path = _attempt_file()
+    try:
+        return (path.read_text(encoding="utf-8").strip() == version
+                and time.time() - path.stat().st_mtime < RETRY_AFTER_SECONDS)
+    except (OSError, ValueError):
+        return False
+
+
+def _apply_update(exe_bytes: bytes, version: str) -> bool:
     """Zapisuje nowy .exe obok starego i odpala .bat, ktory podmieni go
     dopiero PO zakonczeniu tego procesu (plik dziala, dopoki go nie zamkniemy).
     True = udalo sie zaplanowac restart, caller powinien teraz zamknac okno.
@@ -124,6 +148,9 @@ def _apply_update(exe_bytes: bytes) -> bool:
     staging = target.with_name(target.stem + ".new.exe")
     script = target.with_name(target.stem + ".update.bat")
     try:
+        # Slad proby PRZED podmiana: chroni przed petla restartow nawet wtedy,
+        # gdy .bat w ogole nie zadziala. Nie da sie zapisac - nie podmieniamy.
+        _attempt_file().write_text(version, encoding="utf-8")
         staging.write_bytes(exe_bytes)
     except OSError:
         return False
@@ -157,26 +184,49 @@ def _apply_update(exe_bytes: bytes) -> bool:
         script.write_text(
             "\r\n".join([
                 "@echo off",
-                f'echo [%date% %time%] start, czekam na PID {pid} > "{log}"',
+                "setlocal",
+                # Pelne sciezki: z Git/Cygwin w PATH "find" to inny program i
+                # czekanie na PID konczylo sie od razu. %~dp0 zamiast wpisanej
+                # sciezki: folder moze miec polskie znaki, a .bat jest w ASCII.
+                r'set "SYS=%SystemRoot%\System32"',
+                f'set "LOG=%~dp0{log.name}"',
+                f'set "NEW=%~dp0{staging.name}"',
+                f'set "EXE=%~dp0{target.name}"',
+                "set TRIES=0",
+                f'echo [%date% %time%] start, czekam na PID {pid} > "%LOG%"',
                 ":wait",
-                f'tasklist /FI "PID eq {pid}" 2>NUL | find "{pid}" >NUL',
+                f'"%SYS%\\tasklist.exe" /FI "PID eq {pid}" 2>NUL'
+                f' | "%SYS%\\find.exe" "{pid}" >NUL',
                 "if not errorlevel 1 (",
-                "  ping -n 2 127.0.0.1 >NUL",
+                '  "%SYS%\\ping.exe" -n 2 127.0.0.1 >NUL',
                 "  goto wait",
                 ")",
-                f'echo [%date% %time%] PID zniknal, przenosze plik >> "{log}"',
-                f'move /Y "{staging}" "{target}" >> "{log}" 2>&1',
-                f'echo [%date% %time%] move errorlevel=%errorlevel% >> "{log}"',
+                'echo [%date% %time%] PID zniknal, przenosze plik >> "%LOG%"',
+                ":move",
+                "set /a TRIES+=1",
+                'move /Y "%NEW%" "%EXE%" >> "%LOG%" 2>&1',
+                "if not errorlevel 1 goto moved",
+                # Plik moze jeszcze trzymac konczacy sie program albo antywirus.
+                f"if %TRIES% GEQ {MOVE_ATTEMPTS} goto failed",
+                '"%SYS%\\ping.exe" -n 2 127.0.0.1 >NUL',
+                "goto move",
+                ":failed",
+                'echo [%date% %time%] nie udalo sie, zostaje stara >> "%LOG%"',
+                'del "%NEW%" >NUL 2>&1',
+                "goto run",
+                ":moved",
+                'echo [%date% %time%] podmieniony, proba %TRIES% >> "%LOG%"',
+                ":run",
                 "set PYINSTALLER_RESET_ENVIRONMENT=1",
-                f'start "" "{target}"',
-                f'echo [%date% %time%] odpalono ponownie >> "{log}"',
+                'start "" "%EXE%"',
+                'echo [%date% %time%] odpalono ponownie >> "%LOG%"',
                 'del "%~f0"',
                 "",
             ]),
             encoding="ascii",
             newline="",
         )
-    except OSError:
+    except (OSError, ValueError):   # ValueError: .exe z nazwa spoza ASCII
         return False
 
     try:
@@ -186,7 +236,11 @@ def _apply_update(exe_bytes: bytes) -> bool:
         # ktora znikala, zanim .bat zdazyl cokolwiek zrobic - zamiast po cichu
         # zaplanowanego restartu.
         subprocess.Popen(
-            ["cmd", "/c", str(script)],
+            # /s i podwojne cudzyslowy: bez nich cmd gubi cudzyslow, gdy sciezka
+            # ma spacje i "&" (np. folder "PoE & inne"), i program
+            # zamykal sie bez powrotu. Sama nazwa + cwd omija tez "%" w folderze.
+            f'cmd.exe /d /s /c "".\\{script.name}""',
+            cwd=script.parent,
             creationflags=subprocess.CREATE_NO_WINDOW,
             close_fds=True,
         )
@@ -256,12 +310,16 @@ class UpdateCheck:
             self._try_auto_update(download_url, version)
 
     def _try_auto_update(self, download_url: str, version: str) -> None:
+        if _recently_attempted(version):
+            print(f"[aktualizacja] podmiana na {version} niedawno sie nie udala "
+                  "- zostaje link do recznego pobrania.")
+            return
         exe_bytes = _download_and_verify(download_url, self.user_agent)
         if exe_bytes is None:
             print("[aktualizacja] auto-aktualizacja nie wyszla - zostaje link "
                   "do recznego pobrania.")
             return
-        if not _apply_update(exe_bytes):
+        if not _apply_update(exe_bytes, version):
             return
         with self._lock:
             self._restart_pending = True

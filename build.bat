@@ -15,6 +15,7 @@ python -m PyInstaller ^
   --add-data "config.example.json;." ^
   --add-data "icon.ico;." ^
   --collect-submodules keyboard ^
+  --collect-submodules winrt ^
   --python-option u ^
   --noconfirm ^
   main.py

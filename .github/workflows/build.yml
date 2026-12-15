@@ -48,8 +48,9 @@ jobs:
       # wydanie, ktore w ogole nie startowalo, mimo ze lokalnie dzialalo.
       - name: Import modulow
         run: >
-          python -c "import applog, bridge, currency, hotkeys, i18n, item_parser,
-          package, paths, pseudo_stats, telemetry, theme, trade_api, winutil"
+          python -c "import applog, bridge, currency, expedition, hotkeys, i18n, item_parser,
+          package, paths, pseudo_stats, telemetry, theme, trade_api, winutil,
+          expedition_overlay, screen_windows"
 
   # Jedyne miejsce, gdzie kod macOS (winutil_macos.py) w ogole dotyka
   # prawdziwego macOS - autor portu pracuje na Windows i nie ma jak tego
@@ -76,7 +77,7 @@ jobs:
 
       - name: Import modulow
         run: >
-          python -c "import applog, bridge, currency, hotkeys, i18n, item_parser,
+          python -c "import applog, bridge, currency, expedition, hotkeys, i18n, item_parser,
           package_mac, paths, pseudo_stats, telemetry, theme, trade_api, winutil"
 
   release:

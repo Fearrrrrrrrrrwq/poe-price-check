@@ -52,6 +52,9 @@ STRINGS["en"] = {
     "app.boosteroid_toggle_note": "On: {hotkey} goes through the bridge (Shift+Tab/F7) into "
                                   "the document. Off: {hotkey} copies the item under your "
                                   "cursor and checks it directly.",
+    "app.expedition_toggle": "Expedition reward prices",
+    "app.expedition_toggle_note": "Open Runeshape Combinations and press this shortcut. Each press takes one screenshot of that panel and reads it on this computer - it is never saved or sent.",
+    "exp.no_panel": "Runeshape Combinations not found on screen",
     "app.league_local": "league {league}  ·  local mode",
     "update.available": "Version {version} is available",
     "update.restarting": "Updating to {version} - restarting...",
@@ -230,6 +233,9 @@ STRINGS["pl"] = {
     "app.boosteroid_toggle_note": "Zaznaczone: {hotkey} idzie przez most (Shift+Tab/F7) do "
                                   "dokumentu. Odznaczone: {hotkey} kopiuje przedmiot pod "
                                   "kursorem i od razu go wycenia.",
+    "app.expedition_toggle": "Ceny nagród z ekspedycji",
+    "app.expedition_toggle_note": "Otwórz Runeshape Combinations i wciśnij ten skrót. Każde wciśnięcie robi jeden zrzut tego okna i czyta go na tym komputerze - nic nie jest zapisywane ani wysyłane.",
+    "exp.no_panel": "Nie widzę okna Runeshape Combinations",
     "app.league_local": "liga {league}  ·  tryb lokalny",
     "update.available": "Dostępna jest wersja {version}",
     "update.restarting": "Aktualizuję do {version} - restart...",
@@ -403,6 +409,9 @@ STRINGS["de"] = {
     "app.boosteroid_toggle_note": "An: {hotkey} läuft über die Brücke (Shift+Tab/F7) ins "
                                   "Dokument. Aus: {hotkey} kopiert den Gegenstand unter dem "
                                   "Cursor und prüft ihn direkt.",
+    "app.expedition_toggle": "Preise für Expeditionsbelohnungen",
+    "app.expedition_toggle_note": "Öffne Runeshape Combinations und drücke dieses Kürzel. Jeder Druck macht einen Screenshot dieses Fensters und liest ihn auf diesem Computer - er wird nie gespeichert oder gesendet.",
+    "exp.no_panel": "Runeshape Combinations nicht gefunden",
     "app.league_local": "Liga {league}  ·  lokaler Modus",
     "update.available": "Version {version} ist verfügbar",
     "update.restarting": "Aktualisiere auf {version} - Neustart...",
@@ -579,6 +588,9 @@ STRINGS["es"] = {
     "app.boosteroid_toggle_note": "Activado: {hotkey} pasa por el puente (Shift+Tab/F7) al "
                                   "documento. Desactivado: {hotkey} copia el objeto bajo el "
                                   "cursor y lo consulta directamente.",
+    "app.expedition_toggle": "Precios de recompensas de Expedition",
+    "app.expedition_toggle_note": "Abre Runeshape Combinations y pulsa este atajo. Cada pulsación hace una captura de ese panel y la lee en este ordenador: nunca se guarda ni se envía.",
+    "exp.no_panel": "No se ve la ventana Runeshape Combinations",
     "app.league_local": "liga {league}  ·  modo local",
     "update.available": "La versión {version} está disponible",
     "update.restarting": "Actualizando a {version} - reiniciando...",
@@ -756,6 +768,9 @@ STRINGS["pt"] = {
     "app.boosteroid_toggle_note": "Ativado: {hotkey} passa pela ponte (Shift+Tab/F7) até o "
                                   "documento. Desativado: {hotkey} copia o item sob o "
                                   "cursor e o avalia diretamente.",
+    "app.expedition_toggle": "Preços das recompensas de Expedition",
+    "app.expedition_toggle_note": "Abra Runeshape Combinations e pressione este atalho. Cada toque faz uma captura desse painel e a lê neste computador - ela nunca é salva nem enviada.",
+    "exp.no_panel": "Janela Runeshape Combinations não encontrada",
     "app.league_local": "liga {league}  ·  modo local",
     "update.available": "A versão {version} está disponível",
     "update.restarting": "Atualizando para {version} - reiniciando...",
@@ -932,6 +947,9 @@ STRINGS["ru"] = {
     "app.boosteroid_toggle_note": "Вкл: {hotkey} идёт через мост (Shift+Tab/F7) в документ. "
                                   "Выкл: {hotkey} копирует предмет под курсором и сразу "
                                   "его оценивает.",
+    "app.expedition_toggle": "Цены наград экспедиции",
+    "app.expedition_toggle_note": "Откройте Runeshape Combinations и нажмите эту клавишу. Каждое нажатие делает один снимок этого окна и читает его на этом компьютере - он не сохраняется и не отправляется.",
+    "exp.no_panel": "Окно Runeshape Combinations не найдено",
     "app.league_local": "лига {league}  ·  локальный режим",
     "update.available": "Доступна версия {version}",
     "update.restarting": "Обновляю до {version} - перезапуск...",

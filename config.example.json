@@ -19,6 +19,9 @@
 
   "_boosteroid_mode_comment": "true = 'hotkey' idzie przez most (Boosteroid). false = 'hotkey' czyta lokalny schowek wprost, tak jak local_clipboard_hotkey. Przelacznik w oknie aplikacji nadpisuje to przy kazdym uruchomieniu.",
   "boosteroid_mode": true,
+  "_expedition_prices_comment": "PoE2, tylko Windows i gra uruchomiona lokalnie: expedition_hotkey przy otwartym oknie Runeshape Combinations robi jeden zrzut tego okna, czyta nazwy nagrod (OCR z Windows, na tym komputerze) i pokazuje ceny.",
+  "expedition_prices": true,
+  "expedition_hotkey": "f6",
   "hotkey": "ctrl+d",
   "local_clipboard_hotkey": "ctrl+alt+d",
   "quit_hotkey": "ctrl+alt+q",

@@ -10,6 +10,8 @@ from paths import APP_VERSION
 
 hiddenimports = []
 hiddenimports += collect_submodules('keyboard')
+# OCR z Windows (screen_windows.py): modul C laduje swoje zaleznosci po nazwie.
+hiddenimports += collect_submodules('winrt')
 
 # Zasob wersji wpisywany w plik .exe.
 #

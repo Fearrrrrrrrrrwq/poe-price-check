@@ -27,24 +27,27 @@ class StatusWindow:
     def __init__(self, league: str, hotkeys: dict, on_quit=None,
                  boosteroid_mode: bool = True, on_boosteroid_mode_change=None,
                  on_hotkey_change=None, game_version: str = "poe1",
-                 on_game_change=None) -> None:
+                 on_game_change=None, expedition_prices: bool = True,
+                 on_expedition_prices_change=None) -> None:
         self.on_quit = on_quit
         self._checks = 0
         self._discord_url = DISCORD_URL
         self._league = league
-        self._main_hotkey = hotkeys.get("hotkey", "ctrl+d")
+        self._hotkeys = {"hotkey": hotkeys.get("hotkey", "ctrl+d"),
+                         "expedition_hotkey": hotkeys.get("expedition_hotkey", "f6")}
+        self._hotkey_keycaps: dict[str, tk.Label] = {}
         # Zwykly atrybut, nie tk.BooleanVar - musi byc bezpiecznie czytelny z
         # watku skrotu (hotkeys_windows/hotkeys_macos wolaja callback poza
         # watkiem Tk), a odczyt atrybutu w CPythonie jest atomowy dzieki GIL.
         # Pisany jest tylko z watku glownego (komenda checkboxa).
         self.boosteroid_mode = boosteroid_mode
         self._on_boosteroid_mode_change = on_boosteroid_mode_change
-        # Wywolywane z UI edycji glownego skrotu - main.py rejestruje nowa
+        # Wywolywane z UI edycji skrotu (nazwa, kombinacja) - main.py rejestruje nowa
         # kombinacje, usuwa stara i zapisuje config, zwracajac True/False.
         # Bez tego zmiana skrotu wymagalaby edycji config.json na piechote
         # i restartu programu.
         self._on_hotkey_change = on_hotkey_change
-        self._hotkey_editing = False
+        self._hotkey_editing = ""  # nazwa edytowanego skrotu
         # Wersja gry - przelaczana w locie zamiast tylko raz w kreatorze,
         # zeby ktos testujacy oba tryby nie musial kasowac configu za kazdym
         # razem. Zmiana leci w tle (main.py: nowy TradeClient + nowa liga,
@@ -125,22 +128,14 @@ class StatusWindow:
         main_card.pack(side="left", fill="both", expand=True, padx=(GAP, 0))
         key_row = tk.Frame(main_card.body, bg=BG_PANEL)
         key_row.pack(fill="x", padx=12, pady=(12, 0))
-        self._hotkey_keycap = theme.keycap(key_row, self._main_hotkey)
-        self._hotkey_keycap.pack(side="left")
-        # Olowek do edycji skrotu - tylko gdy main.py w ogole podal callback
-        # (tryby uzycia programu bez petli Tk, np. --paste, go nie potrzebuja).
-        if self._on_hotkey_change is not None:
-            edit_btn = tk.Label(key_row, text="✎", font=FONT_LABEL, fg=FG_MUTED,
-                                bg=BG_PANEL, cursor="hand2")
-            edit_btn.pack(side="left", padx=(6, 0))
-            edit_btn.bind("<Button-1>", lambda _e: self._toggle_hotkey_edit())
+        self._hotkey_keycap(key_row, "hotkey", BG_PANEL)
         tk.Label(main_card.body, text=t("app.price_check"), font=FONT_LABEL,
                  fg=FG_MUTED, bg=BG_PANEL, anchor="w").pack(fill="x", padx=12,
                                                             pady=(5, 11))
 
-        # --- edycja glownego skrotu (schowana, dopoki ktos nie kliknie olowka) --
+        # --- edycja skrotu (schowana, dopoki ktos nie kliknie olowka) --
         self._hotkey_edit_row = tk.Frame(outer, bg=BG)
-        self._hotkey_var = tk.StringVar(value=self._main_hotkey)
+        self._hotkey_var = tk.StringVar()
         theme.entry(self._hotkey_edit_row, self._hotkey_var, width=14).pack(
             side="left")
         theme.button(self._hotkey_edit_row, t("app.hk_save"),
@@ -167,10 +162,30 @@ class StatusWindow:
             command=self._on_toggle_boosteroid,
         ).pack(anchor="w")
         self._toggle_note = tk.Label(
-            outer, text=t("app.boosteroid_toggle_note", hotkey=self._main_hotkey),
+            outer, text=t("app.boosteroid_toggle_note", hotkey=self._hotkeys["hotkey"]),
             font=FONT_LABEL, fg=FG_MUTED, bg=BG, anchor="w", justify="left",
             wraplength=300)
         self._toggle_note.pack(fill="x", pady=(0, GAP + 2))
+
+        # --- ceny nagrod ekspedycji (tylko Windows i PoE2) ------------------
+        self._on_expedition_prices_change = on_expedition_prices_change
+        self._expedition_var = tk.BooleanVar(value=expedition_prices)
+        self._expedition_row = tk.Frame(outer, bg=BG)
+        theme.checkbox(
+            self._expedition_row, t("app.expedition_toggle"), self._expedition_var,
+            command=self._on_toggle_expedition,
+        ).pack(anchor="w")
+        key_row = tk.Frame(self._expedition_row, bg=BG)
+        key_row.pack(fill="x", pady=(TIGHT, 0))
+        self._hotkey_keycap(key_row, "expedition_hotkey", BG)
+        self._hotkey_anchors = {"hotkey": stats,
+                                "expedition_hotkey": self._expedition_row}
+        # GGG wymaga, zeby gracz wiedzial, co program robi z obrazem ekranu.
+        tk.Label(
+            self._expedition_row, text=t("app.expedition_toggle_note"),
+            font=FONT_LABEL, fg=FG_MUTED, bg=BG, anchor="w", justify="left",
+            wraplength=300).pack(fill="x", pady=(TIGHT, GAP + 2))
+        self._show_expedition_row()
 
         # --- pozostale skroty ------------------------------------------------
         tk.Label(outer, text=t("app.other_hotkeys"), font=FONT_LABEL, fg=FG_MUTED,
@@ -222,6 +237,17 @@ class StatusWindow:
         if self._on_boosteroid_mode_change:
             self._on_boosteroid_mode_change(self.boosteroid_mode)
 
+    def _show_expedition_row(self) -> None:
+        if self._on_expedition_prices_change and self.game_version == "poe2":
+            self._expedition_row.pack(fill="x", after=self._toggle_note)
+        else:
+            if self._hotkey_editing == "expedition_hotkey":
+                self._cancel_hotkey_edit()
+            self._expedition_row.pack_forget()
+
+    def _on_toggle_expedition(self) -> None:
+        self._on_expedition_prices_change(self._expedition_var.get())
+
     # -------------------------------------------------------- wersja gry
 
     def _render_game_buttons(self) -> None:
@@ -257,6 +283,7 @@ class StatusWindow:
         self.state.config(text=self._state_text())
         self._game_status.config(text="")
         self._render_game_buttons()
+        self._show_expedition_row()
 
     def game_switch_failed(self, message: str) -> None:
         """Wolac z watku Tk, gdy zmiana gry sie nie uda - zostajemy przy
@@ -267,14 +294,17 @@ class StatusWindow:
 
     # ------------------------------------------------------- edycja skrotu
 
-    def _toggle_hotkey_edit(self) -> None:
+    def _toggle_hotkey_edit(self, name: str) -> None:
+        """name: "hotkey" albo "expedition_hotkey" - klucz skrotu w configu."""
+        reopen = self._hotkey_editing != name
         if self._hotkey_editing:
             self._cancel_hotkey_edit()
+        if not reopen:
             return
-        self._hotkey_var.set(self._main_hotkey)
-        self._hotkey_error.config(text="")
-        self._hotkey_edit_row.pack(fill="x", pady=(0, GAP))
-        self._hotkey_editing = True
+        self._hotkey_var.set(self._hotkeys[name])
+        self._hotkey_edit_row.pack(fill="x", pady=(0, GAP),
+                                   after=self._hotkey_anchors[name])
+        self._hotkey_editing = name
         self.root.update_idletasks()
         self._centre()
 
@@ -282,28 +312,41 @@ class StatusWindow:
         self._hotkey_edit_row.pack_forget()
         self._hotkey_error.pack_forget()
         self._hotkey_error.config(text="")
-        self._hotkey_editing = False
+        self._hotkey_editing = ""
         self.root.update_idletasks()
         self._centre()
 
     def _save_hotkey_edit(self) -> None:
         if self._on_hotkey_change is None:
             return
-        new_combo = self._hotkey_var.get()
-        if not self._on_hotkey_change(new_combo):
+        name, new_combo = self._hotkey_editing, self._hotkey_var.get()
+        if not self._on_hotkey_change(name, new_combo):
             self._hotkey_error.config(text=t("app.hk_invalid"))
             self._hotkey_error.pack(fill="x", before=self._hotkey_edit_row,
                                     pady=(0, TIGHT))
             self.root.update_idletasks()
             self._centre()
             return
-        self._main_hotkey = "+".join(
+        self._hotkeys[name] = "+".join(
             part.strip().lower() for part in new_combo.split("+") if part.strip()
         )
-        self._hotkey_keycap.config(text=self._main_hotkey.upper())
+        self._hotkey_keycaps[name].config(text=self._hotkeys[name].upper())
         self._toggle_note.config(
-            text=t("app.boosteroid_toggle_note", hotkey=self._main_hotkey))
+            text=t("app.boosteroid_toggle_note", hotkey=self._hotkeys["hotkey"]))
         self._cancel_hotkey_edit()
+
+    def _hotkey_keycap(self, row: tk.Frame, name: str, bg: str) -> None:
+        """Klawisz z olowkiem do zmiany skrotu."""
+        keycap = theme.keycap(row, self._hotkeys[name])
+        keycap.pack(side="left")
+        self._hotkey_keycaps[name] = keycap
+        # Olowek tylko gdy main.py w ogole podal callback (tryby uzycia
+        # programu bez petli Tk, np. --paste, go nie potrzebuja).
+        if self._on_hotkey_change is not None:
+            edit_btn = tk.Label(row, text="✎", font=FONT_LABEL, fg=FG_MUTED,
+                                bg=bg, cursor="hand2")
+            edit_btn.pack(side="left", padx=(6, 0))
+            edit_btn.bind("<Button-1>", lambda _e: self._toggle_hotkey_edit(name))
 
     # ---------------------------------------------------------------- widok
 

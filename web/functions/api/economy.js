@@ -30,7 +30,7 @@ const LEAGUE_CACHE_SECONDS = 6 * 3600;
 // Kategorie sprawdzone na zywym API poe.ninja (niepuste odpowiedzi).
 const EXCHANGE = {
   poe2: ['Currency', 'Fragments', 'Runes', 'Essences', 'SoulCores', 'Idols',
-    'UncutGems', 'LineageSupportGems', 'Expedition', 'Delirium', 'Breach',
+    'UncutGems', 'LineageSupportGems', 'Expedition', 'Verisium', 'Delirium', 'Breach',
     'Ritual', 'Abyss'],
   poe1: ['Currency', 'Fragment', 'Scarab', 'Essence', 'Fossil', 'Resonator',
     'Oil', 'DeliriumOrb', 'Omen', 'Tattoo', 'Artifact', 'DivinationCard',

@@ -35,6 +35,7 @@ from updater import UpdateCheck
 from winutil import (
     describe_foreground,
     foreground_hwnd,
+    foreground_window_title,
     hwnd_is_own_process,
     is_admin,
     read_clipboard_text,
@@ -157,6 +158,7 @@ class PriceChecker:
         # zamiast do Boosteroida.
         self._game_hwnd = 0
         self.checks_done = 0  # licznik pokazywany w oknie glownym
+        self._reward_reader = None  # okno nagrod ekspedycji, patrz check_rewards()
 
     def _build_client(self, league: str, game: str) -> TradeClient:
         return TradeClient(
@@ -186,6 +188,7 @@ class PriceChecker:
         # statystyk gry, z ktorej NIE pochodzi ten przedmiot.
         self._last_item = None
         self._last_unmatched = 0
+        self._reward_reader = None  # ceny nagrod sa osobne dla kazdej ligi
 
     def copy_combo(self) -> str:
         """Kombinacja kopiujaca przedmiot w grze.
@@ -302,6 +305,57 @@ class PriceChecker:
             set_foreground(self._game_hwnd)
             time.sleep(0.15)
 
+    def _rewards(self):
+        """Czytnik okna nagrod ekspedycji, albo None, gdy nie ma zastosowania."""
+        if (sys.platform != "win32" or self.client.game != "poe2"
+                or not self.config.get("expedition_prices", True)):
+            return None
+        if self._reward_reader is None:
+            # Import dopiero tutaj: modul OCR istnieje tylko na Windows.
+            from expedition import PriceBook, RewardReader
+            client = self.client
+            book = PriceBook(client.league, self.config["user_agent"])
+            self._reward_reader = RewardReader(book, client.static_index)
+        return self._reward_reader
+
+    def warm_up_rewards(self) -> None:
+        """Pobiera ceny nagrod w tle, zeby pierwszy odczyt na nie nie czekal."""
+        def job() -> None:
+            try:
+                reader = self._rewards()
+                if reader:
+                    reader.book.load()
+            except Exception:  # noqa: BLE001 - dodatek nie moze zepsuc startu
+                traceback.print_exc()
+
+        threading.Thread(target=job, daemon=True).start()
+
+    def check_rewards(self) -> None:
+        """Skrot ekspedycji: jeden odczyt okna nagrod i ceny obok niego."""
+        def job() -> None:
+            if not self._busy.acquire(blocking=False):
+                return
+            try:
+                reader = self._rewards()
+                if reader is None:
+                    return
+                self._yield_focus_to_game()
+                hwnd = foreground_hwnd()
+                if not foreground_window_title().startswith("Path of Exile"):
+                    return
+                rewards = reader.read(hwnd)
+                if rewards is not None:
+                    self.checks_done += 1
+                    self.telemetry.record_check(ok=True)
+                self.events.put(("rewards", hwnd, rewards, reader.book.exalted_rate))
+            except Exception as exc:  # noqa: BLE001 - petla nie moze umrzec na skrocie
+                traceback.print_exc()
+                self.events.put(("error", f"{type(exc).__name__}: {exc}"))
+            finally:
+                self._busy.release()
+
+        threading.Thread(target=job, daemon=True).start()
+
     def _run_job(self, use_bridge: bool, auto_copy: bool = False) -> None:
         if not self._busy.acquire(blocking=False):
             return  # poprzednie sprawdzenie jeszcze trwa
@@ -382,7 +436,7 @@ class PriceChecker:
 
 
 def pump_events(window: ResultWindow, checker: PriceChecker, status=None,
-                updates=None) -> None:
+                updates=None, rewards=None) -> None:
     # Cokolwiek by tu nie poszlo nie tak, petla MUSI zostac przeplanowana.
     # Wyjatek, ktory sie z niej wymknie, ubija pompe zdarzen na zawsze i program
     # przestaje reagowac na skroty, wygladajac przy tym na zawieszony.
@@ -399,6 +453,8 @@ def pump_events(window: ResultWindow, checker: PriceChecker, status=None,
                 window.show_status(event[1])
             elif kind == "error":
                 window.show_error(event[1])
+            elif kind == "rewards" and rewards is not None:
+                rewards.show(*event[1:])
             elif kind == "result":
                 _, item, result, options, properties, changed = event
                 window.show_result(item, result, options=options,
@@ -435,7 +491,8 @@ def pump_events(window: ResultWindow, checker: PriceChecker, status=None,
         except Exception:  # noqa: BLE001 - powiadomienie nie moze ubic pompy
             traceback.print_exc()
         if not restarting:
-            window.root.after(60, pump_events, window, checker, status, updates)
+            window.root.after(60, pump_events, window, checker, status, updates,
+                              rewards)
 
 
 def run_gui(config: dict, league: str) -> int:
@@ -460,10 +517,18 @@ def run_gui(config: dict, league: str) -> int:
     hotkey = config.get("hotkey", "ctrl+d")
     local_hotkey = config.get("local_clipboard_hotkey", "ctrl+alt+d")
     quit_hotkey = config.get("quit_hotkey", "ctrl+alt+q")
+    # Nazwa w configu -> aktualna kombinacja. Te dwa skroty zmienia sie w oknie.
+    editable = {"hotkey": hotkey,
+                "expedition_hotkey": config.get("expedition_hotkey", "f6")}
 
     def _save_boosteroid_mode(enabled: bool) -> None:
         config["boosteroid_mode"] = enabled
         save_config(config)
+
+    def _save_expedition_prices(enabled: bool) -> None:
+        config["expedition_prices"] = enabled
+        save_config(config)
+        checker.warm_up_rewards()
 
     # status.boosteroid_mode czytany W CHWILI wcisniecia skrotu, nie raz przy
     # starcie - przelacznik w oknie dziala od razu, bez restartu programu.
@@ -476,30 +541,31 @@ def run_gui(config: dict, league: str) -> int:
         checker.trigger(use_bridge=status.boosteroid_mode,
                         auto_copy=not status.boosteroid_mode)
 
-    def _change_hotkey(new_combo: str) -> bool:
-        """Podmienia glowny skrot na zywo, bez restartu. True = udalo sie.
+    actions = {"hotkey": _price_check_hotkey,
+               "expedition_hotkey": checker.check_rewards}
+
+    def _change_hotkey(name: str, new_combo: str) -> bool:
+        """Podmienia skrot na zywo, bez restartu. True = udalo sie.
 
         Nowa kombinacja rejestruje sie PRZED usunieciem starej - jesli sie
         nie uda (zajety kod klawisza, zly format), stary skrot dalej dziala
         zamiast zostawic uzytkownika bez zadnego dzialajacego skrotu.
         """
-        nonlocal hotkey
         new_combo = "+".join(
             part.strip().lower() for part in new_combo.split("+") if part.strip()
         )
-        if not new_combo or new_combo == hotkey:
-            return False
-        if new_combo in (local_hotkey, quit_hotkey):
-            return False  # kolidowalby z innym juz zajetym skrotem
+        if not new_combo or new_combo in (
+                local_hotkey, quit_hotkey, *editable.values(), *chat_macros):
+            return False  # bez zmian albo kolizja z innym juz zajetym skrotem
         try:
-            hotkeys.add_hotkey(new_combo, _price_check_hotkey)
+            hotkeys.add_hotkey(new_combo, actions[name])
         except Exception:  # noqa: BLE001 - zly format/zajety kod klawisza
             return False
-        hotkeys.remove_hotkey(hotkey)
-        hotkey = new_combo
-        config["hotkey"] = new_combo
+        hotkeys.remove_hotkey(editable[name])
+        editable[name] = new_combo
+        config[name] = new_combo
         save_config(config)
-        print(f"  {hotkey:<12} wycen przedmiot pod kursorem (przez Boosteroida) [zmieniono]")
+        print(f"  {new_combo:<12} {name} [zmieniono]")
         return True
 
     def _change_game(new_game: str) -> None:
@@ -516,6 +582,7 @@ def run_gui(config: dict, league: str) -> int:
                                              "league": "auto"})
                 checker.switch_game(new_game, new_league)
                 save_config(config)
+                checker.warm_up_rewards()
             except TradeError as exc:
                 status.root.after(0, status.game_switch_failed, str(exc))
                 return
@@ -532,7 +599,7 @@ def run_gui(config: dict, league: str) -> int:
     chat_macros: dict[str, str] = config.get("chat_macros", {"f5": "/hideout"})
     status = StatusWindow(
         league=league,
-        hotkeys={"hotkey": hotkey, "local": local_hotkey, "quit": quit_hotkey,
+        hotkeys={**editable, "local": local_hotkey, "quit": quit_hotkey,
                 "macros": chat_macros},
         on_quit=telemetry.stop,
         boosteroid_mode=bool(config.get("boosteroid_mode", True)),
@@ -540,6 +607,9 @@ def run_gui(config: dict, league: str) -> int:
         on_hotkey_change=_change_hotkey,
         game_version=config.get("game_version", "poe1"),
         on_game_change=_change_game,
+        expedition_prices=bool(config.get("expedition_prices", True)),
+        on_expedition_prices_change=(
+            _save_expedition_prices if sys.platform == "win32" else None),
     )
     # Okno wyniku jest podrzedne wobec glownego - jeden obiekt Tk na proces.
     window = ResultWindow(
@@ -549,7 +619,19 @@ def run_gui(config: dict, league: str) -> int:
         close_on_focus_loss=config.get("close_on_focus_loss", True),
     )
 
+    rewards = None
+    if sys.platform == "win32":
+        try:
+            from expedition_overlay import ExpeditionOverlay
+            rewards = ExpeditionOverlay(status.root)
+        except Exception:  # noqa: BLE001 - bez OCR reszta programu ma dzialac
+            traceback.print_exc()
+            config["expedition_prices"] = False
+    checker.warm_up_rewards()
+
     hotkeys.add_hotkey(hotkey, _price_check_hotkey)
+    if rewards is not None:
+        hotkeys.add_hotkey(editable["expedition_hotkey"], checker.check_rewards)
     hotkeys.add_hotkey(local_hotkey, lambda: checker.trigger(use_bridge=False))
     # Skrot leci z watku biblioteki keyboard, a Tk wolno dotykac tylko z watku
     # glownego - dlatego zamkniecie przekazujemy przez kolejke zdarzen Tk.
@@ -571,6 +653,8 @@ def run_gui(config: dict, league: str) -> int:
         hotkeys.add_hotkey(macro_key, lambda cmd=macro_command: _chat_macro(cmd))
 
     print(f"  {hotkey:<12} wycen przedmiot pod kursorem (przez Boosteroida)")
+    if rewards is not None:
+        print(f"  {editable['expedition_hotkey']:<12} ceny nagrod ekspedycji (PoE2)")
     print(f"  {local_hotkey:<12} wycen zawartosc lokalnego schowka")
     print(f"  {quit_hotkey:<12} wyjscie")
     for macro_key, macro_command in chat_macros.items():
@@ -581,7 +665,7 @@ def run_gui(config: dict, league: str) -> int:
     updates.start()
 
     telemetry.start()
-    status.root.after(60, pump_events, window, checker, status, updates)
+    status.root.after(60, pump_events, window, checker, status, updates, rewards)
     status.root.mainloop()
     telemetry.stop()  # ostatni sygnal, zeby nie zgubic licznika z tej sesji
     return 0

@@ -22,7 +22,8 @@ HERE = pathlib.Path(__file__).parent
 
 # Moduly, ktore cokolwiek pokazuja uzytkownikowi.
 UI_FILES = ["main.py", "overlay.py", "status_window.py", "setup_window.py",
-            "trade_api.py", "item_parser.py", "currency.py", "bridge.py"]
+            "trade_api.py", "item_parser.py", "currency.py", "bridge.py",
+            "expedition_overlay.py"]
 
 LABEL_ARGS = {"label", "text", "title", "message"}
 

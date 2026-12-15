@@ -64,6 +64,15 @@ Available and Waystone Drop Chance all price-check correctly — there's no
 Item Quantity filter in PoE2 at all, so that one's simply absent rather than
 mapped to something wrong.
 
+**Expedition reward prices** (Windows, game running locally): open *Runeshape
+Combinations* on a Verisium Remnant and press `F6` (editable in the app window).
+Prices appear next to every reward, with the most valuable one outlined. `~`
+marks a thinly traded item, `—` one with no price. Reward names are read with
+the OCR built into Windows, on your computer; the image is never saved or sent.
+One key press takes exactly one capture, as GGG's rules for screen-reading
+tools require — there is no background watching, and there must not be any.
+Needs the English game client.
+
 ## Install
 
 Download the archive from **[poepricecheck.eu](https://poepricecheck.eu)**,
@@ -130,6 +139,7 @@ python smoke_test.py   # live round trip against the trade API
 | `item_parser.py` | parses the clipboard text the game produces |
 | `trade_api.py` | maps mods to stat ids, builds and runs trade queries |
 | `stat_data.py`, `data/` | mod matching on the game's stat data (see Licence) |
+| `expedition.py`, `expedition_overlay.py`, `screen_windows.py` | PoE2 Expedition reward prices: screen OCR, matching, overlay |
 | `bridge.py` | the cloud-session clipboard bridge |
 | `overlay.py`, `status_window.py`, `setup_window.py` | Tk interface |
 | `i18n.py` | translations, six languages |

@@ -151,6 +151,18 @@ Wynik pojawia się w bezramkowym okienku przy kursorze. Okienko nie przejmuje
 fokusu, więc klawisze dalej idą do gry. Kliknięcie w link na dole otwiera
 wyszukiwanie na `pathofexile.com/trade` z gotowymi filtrami.
 
+### Ceny nagród z ekspedycji (PoE2)
+
+Działa na Windowsie, gdy gra jest uruchomiona lokalnie i po angielsku. Otwórz
+okno *Runeshape Combinations* przy Verisium Remnant i wciśnij `F6` (skrót
+zmienisz w oknie programu). Obok każdej nagrody pojawi się cena, a najdroższa
+dostanie złotą ramkę. `~` oznacza przedmiot, którym mało kto handluje, `—` brak
+ceny.
+
+Nazwy czyta OCR wbudowany w Windows, na Twoim komputerze - obraz nie jest
+zapisywany ani wysyłany. Jedno wciśnięcie to jeden zrzut, bo tego wymagają
+zasady GGG dla programów czytających ekran.
+
 ## 5. Strojenie opóźnień
 
 To jest najbardziej kruchy element całości — sekwencja leci „w ciemno", bez

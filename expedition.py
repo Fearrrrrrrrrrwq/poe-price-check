@@ -10,6 +10,7 @@ import re
 import threading
 import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 
@@ -20,12 +21,14 @@ NINJA = "https://poe.ninja/poe2/api/economy/exchange/current/overview"
 CATEGORIES = ("Currency", "Runes", "Expedition", "Verisium", "UncutGems",
               "LineageSupportGems", "Fragments", "Essences", "SoulCores")
 REFRESH_SECONDS = 1800
+TIMEOUT = 8
 
 # Wszystkie polozenia dla wysokosci okna 1440 px. Interfejs gry skaluje sie
 # z wysokoscia, a panel jest przyklejony do lewej krawedzi.
 BASE_HEIGHT = 1440
 PANEL = (60, 140, 680, 795)      # lewo, gora, szerokosc, wysokosc
 HEADER_BOTTOM = 70               # do tej wysokosci naglowek, nizej nagrody
+NAMES_X = 180                    # nazwy zaczynaja sie na prawo od tej linii
 ROW_RIGHT = 655                  # prawa krawedz nazw, wzgledem PANEL
 ROW_TOLERANCE = 15
 ROW_GAP = 20                     # wiersze sa co najmniej 60 px od siebie
@@ -117,7 +120,7 @@ class PriceBook:
     def _category(self, category: str) -> tuple[dict, list[tuple]]:
         params = {"game": "poe2", "league": self.league, "type": category}
         try:
-            response = requests.get(API, params=params, headers=self._headers, timeout=15)
+            response = requests.get(API, params=params, headers=self._headers, timeout=TIMEOUT)
             response.raise_for_status()
             data = response.json()
             return data["rates"], [(i["name"], i["value"], i["volume"])
@@ -126,7 +129,7 @@ class PriceBook:
             # Nasza strona moze nie znac jeszcze tej kategorii albo nie dzialac.
             response = requests.get(
                 NINJA, params={"league": self.league, "type": category},
-                headers=self._headers, timeout=15)
+                headers=self._headers, timeout=TIMEOUT)
             response.raise_for_status()
             data = response.json()
             names = {item["id"]: item["name"] for item in data["items"]}
@@ -138,20 +141,29 @@ class PriceBook:
         with self._lock:
             if time.time() - self._loaded_at < REFRESH_SECONDS:
                 return
-            prices: dict[str, tuple[float, bool]] = {}
-            for category in CATEGORIES:
+            started = time.perf_counter()
+            # Stare ceny zostaja, gdy ktorejs kategorii nie uda sie odswiezyc.
+            prices = dict(self.prices)
+            loaded = 0
+            # Rownolegle: po kolei trwalo to kilka sekund nawet na szybkim laczu.
+            with ThreadPoolExecutor(len(CATEGORIES)) as pool:
+                jobs = {name: pool.submit(self._category, name) for name in CATEGORIES}
+            for category, job in jobs.items():
                 try:
-                    rates, items = self._category(category)
+                    rates, items = job.result()
                 except (requests.RequestException, ValueError, KeyError) as exc:
                     print(f"[ekspedycja] brak cen {category}: {type(exc).__name__}")
                     continue
+                loaded += 1
                 self.exalted_rate = rates.get("exalted") or self.exalted_rate
                 for name, value, volume in items:
                     if value > 0:
                         prices[name] = (value, volume / value < THIN_MARKET_UNITS)
-            if prices:
+            if loaded:
                 self.prices = prices
                 self._loaded_at = time.time()
+            print(f"[ekspedycja] ceny: {loaded}/{len(CATEGORIES)} kategorii, "
+                  f"{time.perf_counter() - started:.1f} s")
 
     def ensure(self) -> None:
         """Pierwszy raz czeka na ceny, potem odswieza je w tle."""
@@ -173,12 +185,19 @@ class RewardReader:
         # sprzedaje, dopasowalby sie do podobnie nazwanego i dostal jego cene.
         self._known_names = known_names or (lambda: ())
 
+    def warm_up(self) -> None:
+        """Wszystko, na co pierwszy odczyt musialby czekac: ceny, nazwy, OCR."""
+        self._screen.recognize(bytes(64 * 64 * 4), 64, 64)
+        self._known_names()
+        self.book.load()
+
     def _lines(self, shot, scale: float, box, zoom: int) -> list[tuple]:
         x, y, w, h = box
         pixels = shot.pixels(round(x * scale), round(y * scale), round(w * scale),
                              round(h * scale), w * zoom, h * zoom)
-        return [(text, *(value / zoom for value in edges))
-                for text, *edges in self._screen.recognize(pixels, w * zoom, h * zoom)]
+        return [(text, a / zoom + x, b / zoom + y, c / zoom + x, d / zoom + y)
+                for text, a, b, c, d
+                in self._screen.recognize(pixels, w * zoom, h * zoom)]
 
     @staticmethod
     def _is_header(line: tuple) -> bool:
@@ -189,8 +208,12 @@ class RewardReader:
                 or SequenceMatcher(None, text.split()[0],
                                    HEADER_TEXT.split()[0]).ratio() >= WORD_MIN_RATIO)
 
-    def read(self, hwnd: int) -> list[Reward] | None:
-        """Nagrody z cenami, albo None, gdy okno nagrod nie jest otwarte."""
+    def read(self, hwnd: int, on_wait=None) -> list[Reward] | None:
+        """Nagrody z cenami, albo None, gdy okno nagrod nie jest otwarte.
+
+        on_wait: wolane, gdy okno jest otwarte, ale ceny dopiero sie pobieraja.
+        """
+        started = time.perf_counter()
         left, top, _width, height = self._screen.client_area(hwnd)
         if height < 600:
             return None
@@ -204,19 +227,28 @@ class RewardReader:
                     self._is_header,
                     self._lines(shot, scale, (0, 0, w, HEADER_BOTTOM), 2))):
                 return None
+            if not self.book.prices and on_wait:
+                on_wait()
+            waiting = time.perf_counter()
             self.book.ensure()
             names = {_plain(name): name
                      for name in (*self._known_names(), *self.book.prices)}
+            waiting = time.perf_counter() - waiting
             # OCR potrafi zgubic cale slowo: "Greater Chaos Orb" czytane jako
             # "Chaos Orb" dostaloby po cichu cudza cene. Dlatego czytamy ten sam
             # zrzut w dwoch powiekszeniach i bierzemy pelniejszy wariant wiersza.
-            lines += self._lines(shot, scale, whole, 2)
+            # Drugi raz juz bez rysunkow run po lewej - to najdrozszy krok.
+            lines += self._lines(shot, scale, (NAMES_X, 0, w - NAMES_X, h), 2)
             rewards = [self._reward(shot, scale, row, names)
                        for row in self._rows(lines)]
 
         priced = [reward for reward in rewards if reward.total is not None]
         if priced:
             max(priced, key=lambda reward: reward.total).best = True
+        # Slad do diagnozy zgloszen "ceny pokazuja sie z opoznieniem".
+        print(f"[ekspedycja] {len(rewards)} nagrod, "
+              f"{(time.perf_counter() - started) * 1000:.0f} ms, w tym "
+              f"{waiting * 1000:.0f} ms czekania na dane")
         return rewards
 
     @staticmethod
@@ -236,7 +268,8 @@ class RewardReader:
     def _reward(self, shot, scale: float, variants: list[tuple],
                 names: dict[str, str]) -> Reward:
         def best_of(lines: list[tuple]) -> tuple[int | None, str, str | None]:
-            parsed = [parse_line(line[0]) for line in lines]
+            # Oba odczyty zwykle sa zgodne - bez powtorzen liczymy raz.
+            parsed = list(dict.fromkeys(parse_line(line[0]) for line in lines))
             found = [(quantity, label, best_name(label, names))
                      for quantity, label in parsed]
             # Najpierw rozpoznane, potem najdluzsze, potem te z iloscia.
@@ -245,8 +278,11 @@ class RewardReader:
 
         top, bottom = variants[0][2], variants[0][4]
         quantity, label, name = best_of(variants)
-        if name is None or (quantity is None and name in self.book.prices):
-            box = (180, round(top - 10), PANEL[2] - 180, round(bottom - top + 20))
+        # Nieznana nazwa, ale oba odczyty zgodne: to nagroda spoza gieldy
+        # (np. "Skill: ..."), a nie blad OCR - trzeci odczyt nic nie da.
+        agreed = len(variants) > 1 and len({_plain(line[0]) for line in variants}) == 1
+        if (name is None and not agreed) or (quantity is None and name in self.book.prices):
+            box = (NAMES_X, round(top - 10), PANEL[2] - NAMES_X, round(bottom - top + 20))
             variants = [*variants, *self._lines(shot, scale, box, 3)]
             quantity, label, name = best_of(variants)
         if quantity is None:

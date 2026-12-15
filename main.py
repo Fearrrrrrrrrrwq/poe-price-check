@@ -324,7 +324,7 @@ class PriceChecker:
             try:
                 reader = self._rewards()
                 if reader:
-                    reader.book.load()
+                    reader.warm_up()
             except Exception:  # noqa: BLE001 - dodatek nie moze zepsuc startu
                 traceback.print_exc()
 
@@ -343,7 +343,8 @@ class PriceChecker:
                 hwnd = foreground_hwnd()
                 if not foreground_window_title().startswith("Path of Exile"):
                     return
-                rewards = reader.read(hwnd)
+                rewards = reader.read(
+                    hwnd, on_wait=lambda: self.events.put(("rewards_wait", hwnd)))
                 if rewards is not None:
                     self.checks_done += 1
                     self.telemetry.record_check(ok=True)
@@ -453,6 +454,8 @@ def pump_events(window: ResultWindow, checker: PriceChecker, status=None,
                 window.show_status(event[1])
             elif kind == "error":
                 window.show_error(event[1])
+            elif kind == "rewards_wait" and rewards is not None:
+                rewards.notice(event[1], t("exp.loading"))
             elif kind == "rewards" and rewards is not None:
                 rewards.show(*event[1:])
             elif kind == "result":

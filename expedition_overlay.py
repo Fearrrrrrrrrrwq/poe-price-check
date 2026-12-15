@@ -49,15 +49,28 @@ class ExpeditionOverlay:
         self._left_ms = 0
         self._job = None
 
+    def notice(self, hwnd: int, text: str, for_ms: int = _SHOW_MS) -> None:
+        """Krotki napis w miejscu cen."""
+        self._open(hwnd, for_ms,
+                   lambda scale: self._draw(text, _NOTICE_Y, FG, False, scale))
+
     def show(self, hwnd: int, rewards: list[Reward] | None, exalted_rate: float) -> None:
+        if rewards is None:
+            self.notice(hwnd, t("exp.no_panel"), _NOTICE_MS)
+            return
+
+        def draw(scale: float) -> None:
+            for reward in rewards:
+                self._tag(reward, exalted_rate, scale)
+
+        self._open(hwnd, _SHOW_MS, draw)
+
+    def _open(self, hwnd: int, for_ms: int, draw) -> None:
         self.hide()
         left, top, _width, height = client_area(hwnd)
         scale = height / BASE_HEIGHT
         self.canvas.delete("all")
-        if rewards is None:
-            self._draw(t("exp.no_panel"), _NOTICE_Y, FG, False, scale)
-        for reward in rewards or ():
-            self._tag(reward, exalted_rate, scale)
+        draw(scale)
         with physical_pixels():
             self.window.geometry(
                 f"{round(_WIDTH * scale)}x{height}"
@@ -68,7 +81,7 @@ class ExpeditionOverlay:
         self._game = hwnd
         # Ten odczyt kasuje tez stukniecia sprzed pokazania cen.
         self._held = {key for key in _KEYS if user32.GetAsyncKeyState(key) & 0x8000}
-        self._left_ms = _NOTICE_MS if rewards is None else _SHOW_MS
+        self._left_ms = for_ms
         self._job = self.window.after(_POLL_MS, self._watch)
 
     def _tag(self, reward: Reward, exalted_rate: float, scale: float) -> None:

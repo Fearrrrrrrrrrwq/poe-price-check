@@ -19,7 +19,9 @@ import requests
 API = "https://poepricecheck.eu/api/economy"
 NINJA = "https://poe.ninja/poe2/api/economy/exchange/current/overview"
 CATEGORIES = ("Currency", "Runes", "Expedition", "Verisium", "UncutGems",
-              "LineageSupportGems", "Fragments", "Essences", "SoulCores")
+              "LineageSupportGems", "Fragments", "Essences", "SoulCores",
+              # Sagi ("Olroth's Saga") poe.ninja trzyma w Ritual.
+              "Ritual", "Abyss", "Breach", "Delirium", "Idols")
 REFRESH_SECONDS = 1800
 TIMEOUT = 8
 
